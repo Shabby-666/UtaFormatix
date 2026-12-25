@@ -218,6 +218,293 @@ enum class Format(
         availableFeaturesForGeneration = listOf(ConvertPhonemes),
         alias = "TuneLab",
     ),
+    Ass(
+        "ass",
+        parser = { _, _ ->
+            throw NotImplementedError()
+        },
+        generator = { project, _ ->
+            core.io.Ass.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Lrc(
+        "lrc",
+        parser = { _, _ ->
+            throw NotImplementedError()
+        },
+        generator = { project, _ ->
+            core.io.Lrc.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Srt(
+        "srt",
+        parser = { _, _ ->
+            throw NotImplementedError()
+        },
+        generator = { project, _ ->
+            core.io.Srt.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Vog(
+        "vog",
+        parser = { files, params ->
+            core.io.Vog.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Vog.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Y77(
+        "y77",
+        parser = { files, params ->
+            core.io.Y77.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Y77.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Vvproj(
+        "vvproj",
+        parser = { files, params ->
+            core.io.Vvproj.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Vvproj.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Svg(
+        "svg",
+        parser = { _, _ ->
+            throw NotImplementedError()
+        },
+        generator = { project, _ ->
+            core.io.Svg.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Nn(
+        "nn",
+        parser = { files, params ->
+            core.io.Nn.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Nn.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        suggestedLyricType = KanaCv,
+    ),
+    Aisp(
+        "aisp",
+        parser = { files, params ->
+            core.io.Aisp.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Aisp.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Mtp(
+        "mtp",
+        parser = { files, params ->
+            core.io.Mtp.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Mtp.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Ace(
+        "ace",
+        parser = { files, params ->
+            core.io.Ace.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Ace.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Tssprj(
+        "tssprj",
+        parser = { files, params ->
+            core.io.Tssprj.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Tssprj.generate(project)
+        },
+        possibleLyricsTypes = listOf(KanaCv, RomajiCv),
+    ),
+    Tsmsln(
+        "tsmsln",
+        parser = { files, params ->
+            core.io.Tsmsln.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Tsmsln.generate(project)
+        },
+        possibleLyricsTypes = listOf(KanaCv, RomajiCv),
+    ),
+    Vshp(
+        "vshp",
+        parser = { files, params ->
+            core.io.Vshp.parse(files.first(), params)
+        },
+        generator = { _, _ ->
+            throw NotImplementedError()
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Ccst(
+        "ccst",
+        parser = { files, params ->
+            core.io.Ccst.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Ccst.generate(project)
+        },
+        possibleLyricsTypes = listOf(KanaCv, RomajiCv),
+    ),
+    Vxf(
+        "vxf",
+        parser = { files, params ->
+            core.io.Vxf.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Vxf.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Vfp(
+        "vfp",
+        parser = { files, params ->
+            core.io.Vfp.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Vfp.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Ds(
+        "ds",
+        parser = { files, params ->
+            core.io.Ds.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Ds.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Vspx(
+        "vspx",
+        parser = { files, params ->
+            core.io.Vspx.parse(files.first(), params)
+        },
+        generator = { project, _ ->
+            core.io.Vspx.generate(project)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+    ),
+    Json(
+        "json",
+        parser = { files, params ->
+            core.io.Json.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Json.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Tlpx(
+        "tlpx",
+        parser = { files, params ->
+            core.io.TuneLab.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.TuneLab.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Dspx(
+        "dspx",
+        parser = { files, params ->
+            core.io.Dspx.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Dspx.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Xvsq(
+        "xvsq",
+        parser = { files, params ->
+            core.io.Xvsq.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Xvsq.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Svip3(
+        "svip3",
+        parser = { files, params ->
+            core.io.Svip3.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Svip3.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Acep(
+        "acep",
+        otherExtensions = listOf("acet"),
+        parser = { files, params ->
+            core.io.Acep.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Acep.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    PsProject(
+        "ps_project",
+        parser = { files, params ->
+            core.io.PsProject.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.PsProject.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
+    Svip(
+        "svip",
+        parser = { files, params ->
+            core.io.Svip.parse(files.first(), params)
+        },
+        generator = { project, features ->
+            core.io.Svip.generate(project, features)
+        },
+        possibleLyricsTypes = listOf(RomajiCv, KanaCv),
+        availableFeaturesForGeneration = listOf(ConvertPitch),
+    ),
     ;
 
     private val allExtensions get() = listOf(extension) + otherExtensions
@@ -256,6 +543,29 @@ enum class Format(
                     Tssln,
                     UfData,
                     Tlp,
+                    Vog,
+                    Y77,
+                    Vvproj,
+                    Nn,
+                    Aisp,
+                    Mtp,
+                    Ace,
+                    Tssprj,
+                    Tsmsln,
+                    Vshp,
+                    Ccst,
+                    Vxf,
+                    Vfp,
+                    Ds,
+                    Vspx,
+                    Json,
+                    Tlpx,
+                    Dspx,
+                    Xvsq,
+                    Svip3,
+                    Acep,
+                    PsProject,
+                    Svip,
                 )
 
         val exportable: List<Format>
@@ -277,6 +587,32 @@ enum class Format(
                     Tssln,
                     UfData,
                     Tlp,
+                    Ass,
+                    Lrc,
+                    Srt,
+                    Vog,
+                    Y77,
+                    Vvproj,
+                    Svg,
+                    Nn,
+                    Aisp,
+                    Mtp,
+                    Ace,
+                    Tssprj,
+                    Tsmsln,
+                    Ccst,
+                    Vxf,
+                    Vfp,
+                    Ds,
+                    Vspx,
+                    Json,
+                    Tlpx,
+                    Dspx,
+                    Xvsq,
+                    Svip3,
+                    Acep,
+                    PsProject,
+                    Svip,
                 )
 
         val vocaloidFormats: List<Format>

@@ -1,5 +1,6 @@
 package core.external
 
+import org.khronos.webgl.Uint8Array
 import kotlin.js.Promise
 
 @JsModule("jszip")
@@ -26,4 +27,10 @@ external class JsZipObject {
 external class JsZipOption {
     var type: String
     var mimeType: String = definedExternally
+}
+
+@JsModule("fzstd")
+@JsNonModule
+external object Fzstd {
+    fun decompress(data: Uint8Array): Uint8Array
 }
