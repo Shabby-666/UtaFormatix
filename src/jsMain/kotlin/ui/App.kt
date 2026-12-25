@@ -4,12 +4,10 @@ import APP_NAME
 import APP_VERSION
 import core.model.Format
 import csstype.ClassName
-import csstype.Position
 import csstype.number
 import csstype.px
 import emotion.react.css
 import kotlinx.browser.window
-import kotlinx.js.jso
 import mui.icons.material.ArrowBack
 import mui.icons.material.Feedback
 import mui.icons.material.LiveHelp
@@ -18,11 +16,9 @@ import mui.material.AppBarColor
 import mui.material.AppBarPosition
 import mui.material.Button
 import mui.material.ButtonColor
+import mui.material.ButtonVariant
 import mui.material.Container
 import mui.material.CssBaseline
-import mui.material.Fab
-import mui.material.FabColor
-import mui.material.Size
 import mui.material.Toolbar
 import mui.material.Tooltip
 import mui.material.styles.ThemeProvider
@@ -65,8 +61,9 @@ val App =
             stageInfoStack = stageInfoStack.dropLast(1)
         }
 
-        fun popAllStages() {
-            stageInfoStack = stageInfoStack.take(1)
+        fun popToStage(index: Int) {
+            if (index < 0) return
+            stageInfoStack = stageInfoStack.take(index + 1)
         }
 
         fun getStageInfo() = stageInfoStack.last()
@@ -91,13 +88,18 @@ val App =
                             pushStage = { pushStage(it) },
                             onChangeLanguage = { language = it },
                         )
-                        buildStepper(getStageInfo().stage.index)
+                        buildNavigation(
+                            stageIndex = getStageInfo().stage.index,
+                            canGoBack = stageInfoStack.size > 1,
+                            onBack = { popStage() },
+                            onSelectStage = { index -> popToStage(index) },
+                        )
                         div {
                             className = ClassName("uf-content")
                             buildBody(
                                 getStageInfo(),
                                 pushStage = { pushStage(it) },
-                                popAllStages = { popAllStages() },
+                                popToImport = { popToStage(0) },
                             )
                         }
                     }
@@ -105,7 +107,6 @@ val App =
                 CustomFooter {
                     onOpenEmbeddedPage = { urlKey -> pushStage(StageInfo.ExtraPage(urlKey)) }
                 }
-                buildBackButton(stageInfoStack.size > 1) { popStage() }
             }
         }
     }
@@ -166,12 +167,39 @@ private fun ChildrenBuilder.buildAppBar(
     }
 }
 
-private fun ChildrenBuilder.buildStepper(stageIndex: Int) = workflowStepper(stageIndex)
+private fun ChildrenBuilder.buildNavigation(
+    stageIndex: Int,
+    canGoBack: Boolean,
+    onBack: () -> Unit,
+    onSelectStage: (Int) -> Unit,
+) {
+    if (stageIndex < 0) {
+        workflowStepper(stageIndex)
+        return
+    }
+    div {
+        className = ClassName("uf-nav-row")
+        workflowStepper(stageIndex, onSelectStage)
+        if (canGoBack) {
+            Button {
+                className = ClassName("uf-prev-btn")
+                color = ButtonColor.inherit
+                variant = ButtonVariant.text
+                onClick = { onBack() }
+                ArrowBack()
+                span {
+                    css { marginLeft = 8.px }
+                    +string(Strings.BackButton)
+                }
+            }
+        }
+    }
+}
 
 private fun ChildrenBuilder.buildBody(
     stageInfo: StageInfo,
     pushStage: (StageInfo) -> Unit,
-    popAllStages: () -> Unit,
+    popToImport: () -> Unit,
 ) {
     when (stageInfo) {
         is StageInfo.Import ->
@@ -197,30 +225,11 @@ private fun ChildrenBuilder.buildBody(
             Exporter {
                 format = stageInfo.outputFormat
                 results = stageInfo.results
-                onRestart = { popAllStages() }
+                onRestart = { popToImport() }
             }
         is StageInfo.ExtraPage ->
             EmbeddedPage {
                 url = string(stageInfo.urlKey)
             }
-    }
-}
-
-private fun ChildrenBuilder.buildBackButton(
-    isVisible: Boolean,
-    onClickBackButton: () -> Unit,
-) {
-    if (!isVisible) return
-    Fab {
-        size = Size.large
-        color = FabColor.primary
-        onClick = { onClickBackButton() }
-        style =
-            jso {
-                position = csstype.Position.fixed
-                bottom = 24.px
-                right = 24.px
-            }
-        ArrowBack()
     }
 }

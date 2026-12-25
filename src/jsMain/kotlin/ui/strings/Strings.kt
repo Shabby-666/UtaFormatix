@@ -1309,7 +1309,7 @@ enum class Strings(
     BackButton(
         en = "Back",
         ja = "戻る",
-        zhCN = "返回",
+        zhCN = "上一步",
         ru = "Назад",
         fr = "Retour",
     ),
