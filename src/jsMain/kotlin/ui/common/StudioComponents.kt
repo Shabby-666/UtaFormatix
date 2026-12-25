@@ -14,6 +14,7 @@ import mui.material.TooltipPlacement
 import react.ChildrenBuilder
 import react.ReactNode
 import react.create
+import react.dom.aria.AriaRole
 import react.dom.html.ReactHTML.div
 import react.dom.html.ReactHTML.h1
 import react.dom.html.ReactHTML.img
@@ -40,19 +41,31 @@ fun ChildrenBuilder.themeToggle(
     }
 }
 
-fun ChildrenBuilder.workflowStepper(stageIndex: Int) {
+fun ChildrenBuilder.workflowStepper(
+    stageIndex: Int,
+    onSelectStage: ((Int) -> Unit)? = null,
+) {
     if (stageIndex < 0) return
     div {
         className = ClassName("uf-stepper")
         Stage.forStepper.forEachIndexed { index, stage ->
+            val isClickable = onSelectStage != null && index < stageIndex
             val stateClass =
                 when {
                     index == stageIndex -> "active"
-                    index < stageIndex -> "completed"
+                    isClickable -> "completed clickable"
                     else -> ""
                 }
             div {
                 className = ClassName("uf-step $stateClass")
+                if (isClickable) {
+                    role = AriaRole.button
+                    tabIndex = 0
+                    onClick = { onSelectStage?.invoke(index) }
+                    onKeyDown = { event ->
+                        if (event.key == "Enter" || event.key == " ") onSelectStage?.invoke(index)
+                    }
+                }
                 span {
                     className = ClassName("uf-step-num")
                     +"${index + 1}."
