@@ -79,6 +79,17 @@ kotlin {
     }
 }
 
+tasks.named<Copy>("jsProcessResources") {
+    val buildStamp = System.currentTimeMillis().toString()
+    outputs.upToDateWhen { false }
+    filesMatching("index.html") {
+        filter { line ->
+            listOf("utaformatix.js", "app.css", "fileDrop.css", "link.css", "scrollbar.css")
+                .fold(line) { acc, file -> acc.replace("$file\"", "$file?v=$buildStamp\"") }
+        }
+    }
+}
+
 val copyCoreResources by tasks.register<Copy>("copyCoreResources") {
     from("core/src/main/resources") {
         include("**/*.*")
