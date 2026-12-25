@@ -10,42 +10,39 @@ import core.util.extensionName
 import core.util.runCatchingCancellable
 import core.util.toList
 import core.util.waitFileSelection
-import csstype.VerticalAlign
-import csstype.px
-import emotion.react.css
+import csstype.ClassName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.js.jso
-import mui.icons.material.HelpOutline
+import mui.icons.material.CloudUpload
 import mui.material.AlertColor
-import mui.material.FormControlLabel
-import mui.material.FormGroup
-import mui.material.LabelPlacement
-import mui.material.Switch
-import mui.material.SwitchColor
-import mui.material.Tooltip
-import mui.material.TooltipPlacement
-import mui.material.Typography
-import mui.material.styles.TypographyVariant
+import mui.material.Button
+import mui.material.ButtonColor
+import mui.material.ButtonVariant
 import org.w3c.files.File
 import react.ChildrenBuilder
 import react.Props
-import react.ReactNode
-import react.create
 import react.dom.html.ReactHTML.div
+import react.dom.html.ReactHTML.h2
+import react.dom.html.ReactHTML.p
+import react.dom.html.ReactHTML.span
 import react.useState
 import ui.common.DialogErrorState
 import ui.common.ProgressProps
 import ui.common.errorDialog
+import ui.common.formatIcon
 import ui.common.messageBar
+import ui.common.optionRow
+import ui.common.pageHeader
 import ui.common.progress
 import ui.common.scopedFC
-import ui.common.title
+import ui.common.sectionHeader
 import ui.external.Cookies
 import ui.external.react.FileDrop
 import ui.strings.Strings
 import ui.strings.string
+
+private const val FEATURED_FORMAT_COUNT = 12
 
 val Importer =
     scopedFC<ImporterProps> { props, scope ->
@@ -53,6 +50,7 @@ val Importer =
         var params by useState { loadImportParamsFromCookies() ?: ImportParams() }
         var snackbarError by useState(SnackbarErrorState())
         var dialogError by useState(DialogErrorState())
+        var showAllFormats by useState(false)
 
         suspend fun checkFilesToImport(
             files: List<File>,
@@ -114,12 +112,12 @@ val Importer =
             dialogError = dialogError.copy(isShowing = false)
         }
 
-        title(Strings.ImportProjectCaption)
+        pageHeader(
+            titleKey = Strings.ImportProjectCaption,
+            subtitle = string(Strings.AppTagline),
+        )
 
         div {
-            css {
-                marginTop = 40.px
-            }
             onClick = {
                 scope.launch {
                     val accept = props.formats.joinToString(",") { it.extension }
@@ -130,6 +128,7 @@ val Importer =
             buildFileDrop(scope) { checkFilesToImport(it, params.multipleMode) }
         }
 
+        buildSupportedFormats(props.formats, showAllFormats) { showAllFormats = it }
         buildConfigurations(params) { params = it }
 
         messageBar(
@@ -155,17 +154,61 @@ private fun ChildrenBuilder.buildFileDrop(
         onDrop = { files, _ ->
             scope.launch { onFiles(files.toList()) }
         }
-        Typography {
-            variant = TypographyVariant.h5
+        CloudUpload {
+            className = ClassName("uf-dropzone-icon")
+            fontSize = "large".asDynamic()
+        }
+        h2 {
+            className = ClassName("uf-dropzone-title")
             +string(Strings.ImportFileDescription)
         }
-        div {
-            css {
-                marginTop = 5.px
+        p {
+            className = ClassName("uf-dropzone-subtitle")
+            +string(Strings.ImportFileSubDescription)
+        }
+        Button {
+            variant = ButtonVariant.contained
+            color = ButtonColor.secondary
+            +string(Strings.ChooseFilesButton)
+        }
+    }
+}
+
+private fun ChildrenBuilder.buildSupportedFormats(
+    formats: List<Format>,
+    showAll: Boolean,
+    onToggleShowAll: (Boolean) -> Unit,
+) {
+    div {
+        className = ClassName("uf-section")
+        sectionHeader(
+            title = string(Strings.SupportedFormatsLabel),
+            count = formats.size.toString(),
+        ) {
+            Button {
+                color = ButtonColor.inherit
+                variant = ButtonVariant.text
+                onClick = { onToggleShowAll(!showAll) }
+                +string(
+                    if (showAll) Strings.ShowFewerFormats else Strings.ShowAllFormats,
+                    "count" to formats.size.toString(),
+                )
             }
-            Typography {
-                variant = TypographyVariant.body2
-                +string(Strings.ImportFileSubDescription)
+        }
+        val visibleFormats = if (showAll) formats else formats.take(FEATURED_FORMAT_COUNT)
+        div {
+            className = ClassName("uf-format-chips")
+            visibleFormats.forEach { format ->
+                div {
+                    className = ClassName("uf-format-chip")
+                    title = format.description.orEmpty()
+                    formatIcon(format)
+                    span { +format.displayName }
+                    span {
+                        className = ClassName("uf-extension")
+                        +".${format.extension.lowercase()}"
+                    }
+                }
             }
         }
     }
@@ -175,63 +218,21 @@ private fun ChildrenBuilder.buildConfigurations(
     params: ImportParams,
     onNewParams: (ImportParams) -> Unit,
 ) {
-    FormGroup {
-        row = true
-        div {
-            FormControlLabel {
-                label = ReactNode(string(Strings.UseSimpleImport))
-                control =
-                    Switch.create {
-                        color = SwitchColor.secondary
-                        checked = params.simpleImport
-                        onChange = { event, _ ->
-                            val checked = event.target.checked
-                            onNewParams(params.copy(simpleImport = checked))
-                        }
-                    }
-                labelPlacement = LabelPlacement.end
-            }
-            Tooltip {
-                title = ReactNode(string(Strings.UseSimpleImportDescription))
-                placement = TooltipPlacement.right
-                disableInteractive = false
-
-                HelpOutline {
-                    style =
-                        jso {
-                            verticalAlign = VerticalAlign.middle
-                        }
-                }
-            }
-        }
-        div {
-            css { marginLeft = 48.px }
-            FormControlLabel {
-                label = ReactNode(string(Strings.UseMultipleMode))
-                control =
-                    Switch.create {
-                        color = SwitchColor.secondary
-                        checked = params.multipleMode
-                        onChange = { event, _ ->
-                            val checked = event.target.checked
-                            onNewParams(params.copy(multipleMode = checked))
-                        }
-                    }
-                labelPlacement = LabelPlacement.end
-            }
-            Tooltip {
-                title = ReactNode(string(Strings.UseMultipleModeDescription))
-                placement = TooltipPlacement.right
-                disableInteractive = false
-
-                HelpOutline {
-                    style =
-                        jso {
-                            verticalAlign = VerticalAlign.middle
-                        }
-                }
-            }
-        }
+    div {
+        className = ClassName("uf-section")
+        sectionHeader(title = string(Strings.ImportOptionsLabel))
+        optionRow(
+            label = string(Strings.UseSimpleImport),
+            checked = params.simpleImport,
+            tooltip = string(Strings.UseSimpleImportDescription),
+            onSwitched = { onNewParams(params.copy(simpleImport = it)) },
+        )
+        optionRow(
+            label = string(Strings.UseMultipleMode),
+            checked = params.multipleMode,
+            tooltip = string(Strings.UseMultipleModeDescription),
+            onSwitched = { onNewParams(params.copy(multipleMode = it)) },
+        )
     }
 }
 

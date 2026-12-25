@@ -7,13 +7,12 @@ import core.model.ExportNotification
 import core.model.ExportResult
 import core.model.Format
 import core.util.runCatchingCancellable
-import csstype.Color
+import csstype.ClassName
 import csstype.px
 import emotion.react.css
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
-import kotlinx.js.jso
 import mui.icons.material.Refresh
 import mui.icons.material.SaveAlt
 import mui.material.Alert
@@ -21,28 +20,39 @@ import mui.material.AlertColor
 import mui.material.Button
 import mui.material.ButtonColor
 import mui.material.ButtonVariant
-import mui.system.sx
+import mui.material.IconButton
+import mui.material.IconButtonColor
+import mui.material.Tooltip
 import org.w3c.files.Blob
 import react.ChildrenBuilder
 import react.Props
+import react.ReactNode
 import react.dom.html.ReactHTML.div
+import react.dom.html.ReactHTML.span
 import react.useState
 import ui.common.DialogErrorState
 import ui.common.ProgressProps
 import ui.common.errorDialog
+import ui.common.pageHeader
 import ui.common.progress
 import ui.common.scopedFC
-import ui.common.title
+import ui.common.sectionHeader
 import ui.strings.Strings
 import ui.strings.string
+
+private const val MAX_NOTIFICATIONS = 20
 
 val Exporter =
     scopedFC<ExporterProps> { props, scope ->
         var progress by useState(ProgressProps.Initial)
         var dialogError by useState(DialogErrorState())
-        title(Strings.ExporterTitleSuccess)
+        pageHeader(
+            titleKey = Strings.ExporterTitleSuccess,
+            subtitle = string(Strings.ExportSuccessSubtitle),
+        )
+        buildExportActions(props, scope, setProgress = { progress = it }, onDialogError = { dialogError = it })
         buildExportInfo(props)
-        buildButtons(props, scope, setProgress = { progress = it }, onDialogError = { dialogError = it })
+        buildFileList(props)
         progress(progress)
         errorDialog(
             state = dialogError,
@@ -50,7 +60,72 @@ val Exporter =
         )
     }
 
-private const val MAX_NOTIFICATIONS = 20
+private fun ChildrenBuilder.buildExportActions(
+    props: ExporterProps,
+    scope: CoroutineScope,
+    setProgress: (ProgressProps) -> Unit,
+    onDialogError: (DialogErrorState) -> Unit,
+) {
+    div {
+        className = ClassName("uf-bottom-actions")
+        div {
+            Button {
+                variant = ButtonVariant.contained
+                color = ButtonColor.secondary
+                onClick = { download(props, scope, setProgress, onDialogError) }
+                SaveAlt()
+                span {
+                    css { marginLeft = 8.px }
+                    +string(Strings.ExportButton)
+                }
+            }
+            Button {
+                variant = ButtonVariant.outlined
+                color = ButtonColor.inherit
+                onClick = { props.onRestart() }
+                Refresh()
+                span {
+                    css { marginLeft = 8.px }
+                    +string(Strings.RestartButton)
+                }
+            }
+        }
+    }
+}
+
+private fun ChildrenBuilder.buildFileList(props: ExporterProps) {
+    div {
+        className = ClassName("uf-section")
+        sectionHeader(
+            title = string(Strings.ExportFilesLabel),
+            count = props.results.size.toString(),
+        )
+        props.results.forEach { result ->
+            div {
+                className = ClassName("uf-file-row")
+                div {
+                    className = ClassName("uf-file-info")
+                    div {
+                        className = ClassName("uf-file-name")
+                        +result.fileName
+                    }
+                    div {
+                        className = ClassName("uf-file-meta")
+                        +".${result.fileName.substringAfterLast(".").lowercase()} · ${props.format.displayName}"
+                    }
+                }
+                Tooltip {
+                    title = ReactNode(string(Strings.DownloadFileTooltip))
+                    IconButton {
+                        color = IconButtonColor.inherit
+                        onClick = { saveAs(result.blob, result.fileName) }
+                        SaveAlt()
+                    }
+                }
+            }
+        }
+    }
+}
 
 private fun ChildrenBuilder.buildExportInfo(props: ExporterProps) {
     val notifications =
@@ -59,56 +134,24 @@ private fun ChildrenBuilder.buildExportInfo(props: ExporterProps) {
         }
     if (notifications.isEmpty()) return
 
-    Alert {
-        severity = AlertColor.warning
-        notifications
-            .take(MAX_NOTIFICATIONS)
-            .map {
-                if (props.results.size > 1) {
-                    val (fileName, notification) = it
-                    "($fileName) ${notification.text}"
-                } else {
-                    it.second.text
-                }
-            }.forEach {
-                div { +it }
-            }
-        if (notifications.size > MAX_NOTIFICATIONS) {
-            div { +"..." }
-        }
-    }
-}
-
-private fun ChildrenBuilder.buildButtons(
-    props: ExporterProps,
-    scope: CoroutineScope,
-    setProgress: (ProgressProps) -> Unit,
-    onDialogError: (DialogErrorState) -> Unit,
-) {
     div {
-        css {
-            marginTop = 32.px
-        }
-        Button {
-            variant = ButtonVariant.contained
-            color = ButtonColor.secondary
-            sx { backgroundColor = Color("#e0e0e0") }
-            onClick = { download(props, scope, setProgress, onDialogError) }
-            SaveAlt()
-            div {
-                css { padding = 8.px }
-                +string(Strings.ExportButton)
-            }
-        }
-        Button {
-            style = jso { marginLeft = 16.px }
-            variant = ButtonVariant.contained
-            color = ButtonColor.primary
-            onClick = { props.onRestart() }
-            Refresh()
-            div {
-                css { padding = 8.px }
-                +string(Strings.RestartButton)
+        className = ClassName("uf-section")
+        Alert {
+            severity = AlertColor.warning
+            notifications
+                .take(MAX_NOTIFICATIONS)
+                .map {
+                    if (props.results.size > 1) {
+                        val (fileName, notification) = it
+                        "($fileName) ${notification.text}"
+                    } else {
+                        it.second.text
+                    }
+                }.forEach {
+                    div { +it }
+                }
+            if (notifications.size > MAX_NOTIFICATIONS) {
+                div { +"..." }
             }
         }
     }

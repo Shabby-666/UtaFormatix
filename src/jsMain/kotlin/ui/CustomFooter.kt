@@ -1,66 +1,55 @@
 package ui
 
-import csstype.NamedColor
-import emotion.react.css
-import mui.material.Link
-import mui.material.LinkUnderline
-import mui.material.Typography
-import mui.material.TypographyAlign
-import mui.material.styles.TypographyVariant
+import csstype.ClassName
 import react.FC
 import react.Props
 import react.dom.html.AnchorTarget
+import react.dom.html.ReactHTML.a
+import react.dom.html.ReactHTML.div
 import react.dom.html.ReactHTML.footer
+import react.dom.html.ReactHTML.span
 import ui.strings.Strings
 
 val CustomFooter =
     FC<CustomFooterProps> { props ->
         footer {
-            Typography {
-                align = TypographyAlign.center
-                variant = TypographyVariant.body2
-                css {
-                    color = NamedColor.grey
-                }
-                Link {
-                    color = NamedColor.grey
-                    underline = LinkUnderline.hover
+            className = ClassName("uf-footer")
+            div {
+                a {
                     href = "https://github.com/sdercolin/utaformatix3?tab=License-1-ov-file#readme"
                     target = AnchorTarget._blank
                     +"UtaFormatix © 2020 sdercolin"
                 }
-                +"　|　"
-                Link {
-                    color = NamedColor.grey
-                    underline = LinkUnderline.hover
+                separator()
+                a {
                     href = "https://github.com/sdercolin/utaformatix3"
                     target = AnchorTarget._blank
                     +"GitHub"
                 }
-                +"　|　"
-                Link {
-                    color = NamedColor.grey
-                    underline = LinkUnderline.hover
+                separator()
+                a {
                     href = "https://discord.gg/TyEcQ6P73y"
                     target = AnchorTarget._blank
                     +"Discord"
                 }
-                +"　|　"
-                Link {
-                    color = NamedColor.grey
-                    underline = LinkUnderline.hover
+                separator()
+                a {
                     onClick = { props.onOpenEmbeddedPage(Strings.ReleaseNotesUrl) }
                     +"Release Notes"
                 }
-                +"　|　"
-                Link {
-                    color = NamedColor.grey
-                    underline = LinkUnderline.hover
+                separator()
+                a {
                     onClick = { props.onOpenEmbeddedPage(Strings.GoogleAnalyticsUsageInfoUrl) }
                     +"About Usage of Google Analytics"
                 }
             }
         }
+    }
+
+private fun react.ChildrenBuilder.separator() =
+    span {
+        className = ClassName("uf-footer-sep")
+        +"|"
     }
 
 external interface CustomFooterProps : Props {
