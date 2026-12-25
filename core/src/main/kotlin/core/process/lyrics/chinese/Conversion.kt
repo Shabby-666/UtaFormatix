@@ -18,6 +18,14 @@ fun convertChineseLyricsToPinyin(project: Project): Project {
 
 private fun String.toPinyin(): String = dictionary[this] ?: this
 
+/**
+ * Converts a Chinese lyric to space-separated pinyin syllables, keeping other characters as-is.
+ */
+fun String.toPinyinSyllables(): String =
+    map { char -> dictionary[char.toString()] ?: char.toString() }
+        .filterNot { it == " " }
+        .joinToString(" ")
+
 private val dictionary by lazy {
     Resources.chineseLyricsDictionaryText
         .lines()

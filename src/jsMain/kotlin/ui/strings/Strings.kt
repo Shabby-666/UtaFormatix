@@ -151,8 +151,8 @@ enum class Strings(
                 "・「{{matchType}}」で「{{regex}}」使用する場合、「{{to}}」に「$1」、「$2」などのプレースホルダーを用いて、" +
                 "キャプチャされたグループを入れることができます。",
         zhCN =
-            "替换可通过过滤器的歌词。\n・转换部分格式时，预设将会被加载。\n・在使用「{{regex}}」的「{{matchType}}」时" +
-                "，您可以在「{{to}}」中使用「$1」、「$2」等占位符来填充被捕获的组。",
+            "替换可通过过滤器的歌词。\n- 转换部分格式时，预设将会被加载。\n- 在使用“{{regex}}”类型的“{{matchType}}”时，" +
+                "您可以在“{{to}}”中使用“$1”、“$2”等占位符来填充被捕获的分组。",
         ru =
             "Замените тексты, которые проходят фильтр.\n- Пресеты загружаются в соответсвии с " +
                 "исходным и целевым форматом.\n- Если вы используете \"{{regex}}\" в качестве " +
@@ -175,7 +175,7 @@ enum class Strings(
         en = "Add replacement rule",
         ja = "置換ルールを追加",
         zhCN = "添加替换规则",
-        ru = "Добавить правило переноса",
+        ru = "Добавить правило замены",
         fr = "Ajouter une règle de remplacement",
     ),
     LyricsReplacementFilterTypeLabel(
@@ -284,11 +284,11 @@ enum class Strings(
         fr = "Mapper les paroles sur les paroles ou les phonèmes",
     ),
     LyricsMappingDescription(
-        en = "Only lyrics that is completely same as the key will be mapped. ",
+        en = "Only lyrics that exactly match the key will be mapped.",
         ja = "キーと完全一致する歌詞のみマッピングされます。",
         zhCN = "只有与键完全相同的歌词才会被映射。",
-        ru = "Будут отображены только те тексты, которые полностью совпадают с ключом. ",
-        fr = "Seules les paroles qui sont complètement identiques à la clé seront mappées.",
+        ru = "Будут сопоставлены только те тексты, которые полностью совпадают с ключом.",
+        fr = "Seules les paroles correspondant exactement à la clé seront mappées.",
     ),
     LyricsMappingPreset(
         en = "Preset",
@@ -307,9 +307,9 @@ enum class Strings(
     LyricsMappingToPhonemes(
         en = "Write as phonemes instead",
         ja = "発音記号として書き出す",
-        zhCN = "写入到音素",
-        ru = "Записать вместо фонем",
-        fr = "Écrire comme phonèmes",
+        zhCN = "改为写入音素",
+        ru = "Записать как фонемы",
+        fr = "Écrire en tant que phonèmes à la place",
     ),
     LyricsMappingMapPlaceholder(
         en = "Write a mapping entry per line in the format of \"{from}={to}\".",
@@ -329,7 +329,7 @@ enum class Strings(
         en = "Map phonemes",
         ja = "発音記号をマッピング",
         zhCN = "映射音素",
-        ru = "Отобразить фонемы",
+        ru = "Сопоставить фонемы",
         fr = "Mapper les phonèmes",
     ),
     PhonemesConversionEnableMappingDescription(
@@ -405,30 +405,30 @@ enum class Strings(
             "Change Bpm and notes in parallel so that the actual singing speed is kept. For example," +
                 "with factor 2, 60 bpm becomes 120 bpm and all notes become twice the length",
         ja =
-            "実際の速度を変更しないようBpmやノートなどを同時に変更します。例えば、60 bmpの曲に因子2をかけると、" +
-                "120 bpm になり、すべてのノートの長さも二倍になります。",
+            "実際の速度を変更しないようBPMやノートなどを同時に変更します。例えば、60 bpmの曲に因子2をかけると、" +
+                "120 bpmになり、すべてのノートの長さも2倍になります。",
         zhCN =
-            "在不改变实际曲速的前提下同时改变Bpm数值与音符长度。例如，在60 bpm的乐曲中使用2倍的缩放，则乐曲变为120bpm，" +
-                "同时所有音符的长度也翻倍。",
+            "在不改变实际演唱速度的前提下，同时调整 BPM 和音符长度。例如，将 60 BPM 的工程按系数 2 缩放后，" +
+                "BPM 变为 120，所有音符长度也会翻倍。",
         ru =
-            "Изменение частоты ударов в минуту и нот параллельно, чтобы сохранить фактическую скорость пения." +
-                " Например, с коэффициентом 2 60 ударов в минуту становятся 120 ударов в минуту," +
-                " и все ноты становятся в два раза длиннее",
+            "Изменяйте BPM и длину нот одновременно, чтобы фактическая скорость исполнения не изменилась." +
+                " Например, при коэффициенте 2 значение 60 BPM станет 120 BPM," +
+                " а все ноты станут вдвое длиннее.",
         fr =
-            "Changez les bpm et les notes en parallèle afin de conserver la vitesse réelle du chant." +
-                " Par exemple, avec le facteur 2, 60 bpm devient 120 bpm," +
+            "Modifiez le BPM et la longueur des notes en parallèle afin de conserver la vitesse réelle d'exécution." +
+                " Par exemple, avec un facteur 2, 60 BPM devient 120 BPM," +
                 " et toutes les notes deviennent deux fois plus longues.",
     ),
     ProjectZoomWarning(
         en = "Current settings may be destructive because some time signatures have to be moved to measure heads.",
         ja = "この設定ではプロジェクトを適切に変換できないことがあります。一部の拍子記号を小節の始まりに移動させることになります。",
-        zhCN = "该设定可能无法正确转换本工程。一部分的节拍记号将被移动到最近的小节的开始位置。",
+        zhCN = "该设置可能导致转换结果不准确，因为部分拍号将被移动到小节开头。",
         ru =
-            "Текущие настройки могут быть разрушительными," +
-                " поскольку для измерения головок необходимо переместить некоторые временные сигнатуры.",
+            "Текущие настройки могут привести к потере данных," +
+                " так как некоторые тактовые размеры придётся сдвинуть к началу такта.",
         fr =
             "Les paramètres actuels peuvent être destructeurs," +
-                " car certaines signatures temporelles seront déplacées au début de la mesure.",
+                " car certaines signatures rythmiques devront être déplacées au début de la mesure.",
     ),
     ProjectZoomLabel(
         en = "Factor",
@@ -502,19 +502,19 @@ enum class Strings(
     ),
     ImportFileSubDescription(
         en =
-            "Supported file types: VSQX, VPR, VSQ, MID, USTs," +
+            "Supported file types: VSQX, VPR, VPRX, VSQ, MID, USTs," +
                 " USTX, CCS, MUSICXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
         ja =
-            "サポートされているファイル形式：VSQX、VPR、VSQ、MID、UST（複数可）、" +
+            "サポートされているファイル形式：VSQX、VPR、VPRX、VSQ、MID、UST（複数可）、" +
                 "USTX、CCS、MUSICXML、XML、SVP、S5P、DV、PPSF（NT）、TSSLN、UFDATA",
         zhCN =
-            "支持的文件类型：VSQX、VPR、VSQ、MID、UST（允许复数个）、" +
+            "支持的文件类型：VSQX、VPR、VPRX、VSQ、MID、UST（允许复数个）、" +
                 "USTX、CCS、MUSICXML、XML、SVP、S5P、DV、PPSF（NT）、TSSLN、UFDATA",
         ru =
-            "Поддерживаемые форматы файлов: VSQx, VPR, VSQ, MID, UST," +
+            "Поддерживаемые форматы файлов: VSQx, VPR, VPRX, VSQ, MID, UST," +
                 " USTX, CCS, MusicXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
         fr =
-            "Types de fichiers pris en charge : VSQX, VPR, VSQ, MID, USTs," +
+            "Types de fichiers pris en charge : VSQX, VPR, VPRX, VSQ, MID, USTs," +
                 " USTX, CCS, MUSICXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
     ),
     UnsupportedFileTypeImportError(
@@ -607,7 +607,7 @@ enum class Strings(
         ja = "- テンポ記号が見つかりませんでした。",
         zhCN = "- 在导入的工程中未找到速度记号。",
         ru = "- Метки темпа не найдены в импортированном проекте.",
-        fr = "- Aucun tempo n'a été trouvée dans le projet importé.",
+        fr = "- Aucun tempo n'a été trouvé dans le projet importé.",
     ),
     ImportWarningTempoIgnoredInFile(
         en = "- Tempo label ({{bpm}}) at tick {{tick}} in file [{{file}}] was ignored.",
@@ -627,8 +627,8 @@ enum class Strings(
         en = "- Tempo label ({{bpm}}) in pre-measures was ignored.",
         ja = "- プリメジャーにあるテンポ記号（{{bpm}}）を読み込めませんでした。",
         zhCN = "- 未能读取前置小节中的速度记号（{{bpm}}）。",
-        ru = "- Метка темпа ({{bpm}}) в предварительных мерах была проигнорирована.",
-        fr = "- Le tempo ({{bpm}}) dans les pré-mesures a été ignorée.",
+        ru = "- Метка темпа ({{bpm}}) в предварительных тактах была проигнорирована.",
+        fr = "- Le tempo ({{bpm}}) dans les pré-mesures a été ignoré.",
     ),
     ImportWarningDefaultTempoFixed(
         en = "- Default tempo was too large ({{bpm}}), so it was fixed to 120.",
@@ -649,19 +649,19 @@ enum class Strings(
             "- Time signature label ({{timeSignature}}) at measure {{measure}}" +
                 " in Track {{number}}: [{{name}}] was ignored.",
         ja = "- トラック{{number}}：[{{name}}]の小節{{measure}}にある拍子記号（{{timeSignature}}）を読み込めませんでした。",
-        zhCN = "- 未能读取音轨{{number}}: [{{name}}]中小节{{measure}}处的节拍记号（{{timeSignature}}）。",
+        zhCN = "- 未能读取音轨{{number}}：[{{name}}]中小节{{measure}}处的节拍记号（{{timeSignature}}）。",
         ru =
-            "- Метка временной сигнатуры ({{TimeSignature}}) при измерении {{measure}}" +
+            "- Метка тактового размера ({{timeSignature}}) в такте {{measure}}" +
                 " в треке {{number}}: [{{name}}] была проигнорирована.",
         fr =
-            "La signature rythmique ({{timeSignature}}) à la mesure {{measure}}" +
-                " de la piste {{number}} : [{{name}}]] a été ignoré.",
+            "- La signature rythmique ({{timeSignature}}) à la mesure {{measure}}" +
+                " de la piste {{number}} : [{{name}}] a été ignorée.",
     ),
     ImportWarningTimeSignatureIgnoredInPreMeasure(
         en = "- Time signature label ({{timeSignature}}) in pre-measures was ignored.",
         ja = "- プリメジャーにある拍子記号（{{timeSignature}}）を読み込めませんでした。",
         zhCN = "- 未能读取前置小节中的节拍记号（{{timeSignature}}）。",
-        ru = "- Метка временной сигнатуры ({{timeSignature}}) в предварительных мерах была проигнорирована.",
+        ru = "- Метка тактового размера ({{timeSignature}}) в предварительных тактах была проигнорирована.",
         fr = "- La signature rythmique ({{timeSignature}}) dans les pré-mesures a été ignorée.",
     ),
     ImportWarningIncompatibleFormatSerializationVersion(
@@ -671,7 +671,14 @@ enum class Strings(
         ja =
             "- 入力ファイルのシリアライゼーションバージョン {{dataVersion}} への互換性がないため、すべてのデータを読み込んでいない" +
                 "可能性があります。現在のバージョンは {{currentVersion}} です。",
-        zhCN = "- 因为导入的文件的序列化版本 {{dataVersion}} 与当前版本不兼容，部分数据可能丢失。当前版本：{{currentVersion}}。",
+        zhCN = "- 由于导入文件的序列化版本（{{dataVersion}}）与当前版本不兼容，部分数据可能已丢失。当前版本：{{currentVersion}}。",
+        ru =
+            "- Некоторые данные могли быть потеряны, так как версия сериализации входного файла несовместима:" +
+                " {{dataVersion}}. Текущая версия: {{currentVersion}}.",
+        fr =
+            "- Certaines données ont pu être perdues car le fichier importé" +
+                " utilise une version de sérialisation incompatible :" +
+                " {{dataVersion}}. La version actuelle est {{currentVersion}}.",
     ),
     VsqxFormatDescription(
         en = "Project for VOCALOID4",
@@ -686,6 +693,13 @@ enum class Strings(
         zhCN = "VOCALOID5 工程",
         ru = "Проект для VOCALOID5",
         fr = "Projet pour VOCALOID5",
+    ),
+    VprxFormatDescription(
+        en = "Project for VOCALOID7",
+        ja = "VOCALOID7 プロジェクト",
+        zhCN = "VOCALOID7 工程",
+        ru = "Проект для VOCALOID7",
+        fr = "Projet pour VOCALOID7",
     ),
     UstFormatDescription(
         en = "Project for UTAU",
@@ -778,6 +792,195 @@ enum class Strings(
         ru = "Проект для TuneLab",
         fr = "Projet pour TuneLab",
     ),
+    AssFormatDescription(
+        en = "Subtitle file (ASS) for video players",
+        ja = "動画プレイヤー用の ASS 字幕ファイル",
+        zhCN = "用于视频播放器的 ASS 字幕文件",
+        ru = "Файл субтитров (ASS) для видеоплееров",
+        fr = "Fichier de sous-titres (ASS) pour lecteurs vidéo",
+    ),
+    LrcFormatDescription(
+        en = "Lyric file (LRC) with timeline",
+        ja = "タイムライン付きの LRC 歌詞ファイル",
+        zhCN = "带时间轴的 LRC 歌词文件",
+        ru = "Файл текста песни (LRC) с таймкодами",
+        fr = "Fichier de paroles (LRC) avec chronologie",
+    ),
+    SrtFormatDescription(
+        en = "Subtitle file (SRT) for video players",
+        ja = "動画プレイヤー用の SRT 字幕ファイル",
+        zhCN = "用于视频播放器的 SRT 字幕文件",
+        ru = "Файл субтитров (SRT) для видеоплееров",
+        fr = "Fichier de sous-titres (SRT) pour lecteurs vidéo",
+    ),
+    SvgFormatDescription(
+        en = "SVG image of notes and pitch curves",
+        ja = "ノートとピッチカーブの SVG 画像",
+        zhCN = "音符与音高曲线的 SVG 图像",
+        ru = "SVG-изображение нот и кривых высоты тона",
+        fr = "Image SVG des notes et des courbes de hauteur",
+    ),
+    VogFormatDescription(
+        en = "Project for Vogen",
+        ja = "Vogen プロジェクト",
+        zhCN = "Vogen 工程",
+        ru = "Проект для Vogen",
+        fr = "Projet pour Vogen",
+    ),
+    Y77FormatDescription(
+        en = "Project for Yuan77",
+        ja = "元七七プロジェクト",
+        zhCN = "元七七工程",
+        ru = "Проект для Yuan77",
+        fr = "Projet pour Yuan77",
+    ),
+    VvprojFormatDescription(
+        en = "Project for VOICEVOX",
+        ja = "VOICEVOX プロジェクト",
+        zhCN = "VOICEVOX 工程",
+        ru = "Проект для VOICEVOX",
+        fr = "Projet pour VOICEVOX",
+    ),
+    NnFormatDescription(
+        en = "Project for NIAONiao",
+        ja = "NIAONiao（袅袅）プロジェクト",
+        zhCN = "袅袅虚拟歌手工程",
+        ru = "Проект для NIAONiao",
+        fr = "Projet pour NIAONiao",
+    ),
+    AispFormatDescription(
+        en = "Project for AISingers Studio",
+        ja = "AISingers Studio プロジェクト",
+        zhCN = "AISingers Studio 工程",
+        ru = "Проект для AISingers Studio",
+        fr = "Projet pour AISingers Studio",
+    ),
+    MtpFormatDescription(
+        en = "Project for MUTA",
+        ja = "MUTA プロジェクト",
+        zhCN = "MUTA 工程",
+        ru = "Проект для MUTA",
+        fr = "Projet pour MUTA",
+    ),
+    AceFormatDescription(
+        en = "Project for ACE Studio",
+        ja = "ACE Studio プロジェクト",
+        zhCN = "ACE Studio 工程",
+        ru = "Проект для ACE Studio",
+        fr = "Projet pour ACE Studio",
+    ),
+    TssprjFormatDescription(
+        en = "Project for VoiSona",
+        ja = "VoiSona プロジェクト",
+        zhCN = "VoiSona 工程",
+        ru = "Проект для VoiSona",
+        fr = "Projet pour VoiSona",
+    ),
+    TsmslnFormatDescription(
+        en = "Project for VoiSona Mobile",
+        ja = "VoiSona Mobile プロジェクト",
+        zhCN = "VoiSona Mobile 工程",
+        ru = "Проект для VoiSona Mobile",
+        fr = "Projet pour VoiSona Mobile",
+    ),
+    VshpFormatDescription(
+        en = "Project for VocalShifter (import only)",
+        ja = "VocalShifter プロジェクト（インポートのみ）",
+        zhCN = "VocalShifter 工程（仅导入）",
+        ru = "Проект для VocalShifter (только импорт)",
+        fr = "Projet pour VocalShifter (importation uniquement)",
+    ),
+    CcstFormatDescription(
+        en = "Track file for CeVIO AI",
+        ja = "CeVIO AI トラックファイル",
+        zhCN = "CeVIO AI 轨道文件",
+        ru = "Файл дорожки для CeVIO AI",
+        fr = "Fichier de piste pour CeVIO AI",
+    ),
+    VxfFormatDescription(
+        en = "Project for VX-β",
+        ja = "VX-β プロジェクト",
+        zhCN = "VX-β 工程",
+        ru = "Проект для VX-β",
+        fr = "Projet pour VX-β",
+    ),
+    VfpFormatDescription(
+        en = "Project for VOX Factory",
+        ja = "VOX Factory プロジェクト",
+        zhCN = "VOX Factory 工程",
+        ru = "Проект для VOX Factory",
+        fr = "Projet pour VOX Factory",
+    ),
+    DsFormatDescription(
+        en = "DiffSinger parameters file",
+        ja = "DiffSinger パラメーターファイル",
+        zhCN = "DiffSinger 参数文件",
+        ru = "Файл параметров DiffSinger",
+        fr = "Fichier de paramètres DiffSinger",
+    ),
+    VspxFormatDescription(
+        en = "Project for VocalSharp",
+        ja = "VocalSharp プロジェクト",
+        zhCN = "VocalSharp 工程",
+        ru = "Проект для VocalSharp",
+        fr = "Projet pour VocalSharp",
+    ),
+    JsonFormatDescription(
+        en = "OpenSVIP generic JSON file",
+        ja = "OpenSVIP 汎用 JSON ファイル",
+        zhCN = "OpenSVIP 通用 JSON 文件",
+        ru = "Универсальный JSON-файл OpenSVIP",
+        fr = "Fichier JSON générique OpenSVIP",
+    ),
+    TlpxFormatDescription(
+        en = "Project for TuneLab",
+        ja = "TuneLab プロジェクト",
+        zhCN = "TuneLab 工程",
+        ru = "Проект для TuneLab",
+        fr = "Projet pour TuneLab",
+    ),
+    DspxFormatDescription(
+        en = "DiffScope project file",
+        ja = "DiffScope プロジェクトファイル",
+        zhCN = "DiffScope 工程文件",
+        ru = "Файл проекта DiffScope",
+        fr = "Fichier de projet DiffScope",
+    ),
+    XvsqFormatDescription(
+        en = "Project for Cadencii",
+        ja = "Cadencii プロジェクト",
+        zhCN = "Cadencii 工程",
+        ru = "Проект для Cadencii",
+        fr = "Projet pour Cadencii",
+    ),
+    Svip3FormatDescription(
+        en = "Project for Netease Cloud Music X Studio",
+        ja = "網易雲音楽 X Studio プロジェクト",
+        zhCN = "网易云音乐·X Studio 工程",
+        ru = "Проект для Netease Cloud Music X Studio",
+        fr = "Projet pour Netease Cloud Music X Studio",
+    ),
+    AcepFormatDescription(
+        en = "Project for ACE Studio",
+        ja = "ACE Studio プロジェクト",
+        zhCN = "ACE Studio 工程",
+        ru = "Проект для ACE Studio",
+        fr = "Projet pour ACE Studio",
+    ),
+    PsProjectFormatDescription(
+        en = "Project for Pocket Singer",
+        ja = "Pocket Singer プロジェクト",
+        zhCN = "Pocket Singer 工程",
+        ru = "Проект для Pocket Singer",
+        fr = "Projet pour Pocket Singer",
+    ),
+    SvipFormatDescription(
+        en = "Project for X Studio Singer",
+        ja = "X Studio Singer プロジェクト",
+        zhCN = "X Studio Singer 工程",
+        ru = "Проект для X Studio Singer",
+        fr = "Projet pour X Studio Singer",
+    ),
     ExportButton(
         en = "Export",
         ja = "エクスポート",
@@ -831,8 +1034,24 @@ enum class Strings(
                 " Пожалуйста, воспользуйтесь \"Job\" -> \"Convert Phonemes to Match Languages\"" +
                 " в меню VOCALOID5 чтобы сбросить их.",
         fr =
-            "Les phonèmes de toutes les notes ont été réglés sur \"a\". Veuillez utiliser \"Lyrics\" ->" +
+            "Les phonèmes de toutes les notes ont été réglés sur \"a\". Veuillez utiliser \"Job\" ->" +
                 " \"Convert Phonemes to Match Languages\" dans le menu de VOCALOID5 pour les réinitialiser.",
+    ),
+    ExportNotificationPhonemeResetRequiredV7(
+        en =
+            "Phonemes of all notes were set to \"a\". Please use \"Job\" -> \"Convert Phonemes to Match Language\"" +
+                " in the menu of VOCALOID7 to reset them.",
+        ja =
+            "全てのノートの発音記号が\"a\"に設定されました。" +
+                "VOCALOID7のメニューから「ジョブ」->「発音記号を言語に合わせて変換」機能で発音記号をリセットしてください。",
+        zhCN = "所有音符的音素都被设为了\"a\"。请使用VOCALOID7菜单中的「任务」->「发音符号匹配」功能来重置音素。",
+        ru =
+            "Фонемы всех нот были установлены на \"a\"." +
+                " Пожалуйста, воспользуйтесь \"Job\" -> \"Convert Phonemes to Match Language\"" +
+                " в меню VOCALOID7 чтобы сбросить их.",
+        fr =
+            "Les phonèmes de toutes les notes ont été réglés sur \"a\". Veuillez utiliser \"Job\" ->" +
+                " \"Convert Phonemes to Match Language\" dans le menu de VOCALOID7 pour les réinitialiser.",
     ),
     ExportNotificationTimeSignatureIgnored(
         en = "Could not convert time signatures to the target format.",
@@ -848,49 +1067,51 @@ enum class Strings(
         ja =
             "ピッチパラメータが出力されました。出力側のエディターでピッチ推移やビブラートなどの設定を削除することで、より高い精度でピッチを" +
                 "再現できる場合があります。",
-        zhCN = "生成的文件中带有音高参数。您可能需要在对象编辑器中关闭音高平滑设置及颤音设置以达到更高的重现精度。",
+        zhCN = "导出了部分音高参数。为获得更高的还原精度，您可能需要在目标编辑器中关闭音高过渡和颤音设置。",
         ru =
-            "Некоторые параметры высоты тона были экспортированы. Для более высокой точности" +
-                "воспроизведения, возможно вам потребуется отключить настройки высоты тона и" +
-                " вибрато в целевом редакторе.",
+            "Некоторые параметры высоты тона были экспортированы. Для более высокой точности " +
+                "воспроизведения вам может потребоваться отключить переходы высоты тона " +
+                "и вибрато в целевом редакторе.",
         fr =
             "Certains paramètres de hauteur ont été exportés. Pour une plus grande précision," +
                 " vous devrez peut-être désactiver les paramètres de transition de hauteur" +
                 " et de vibrato dans l'éditeur cible.",
     ),
     ExportNotificationDataOverLengthLimitIgnored(
-        en = "Data exceeding length limit ignored. Please check if your output includes all your intended data.",
+        en =
+            "Data exceeding the length limit was ignored." +
+                " Please check whether the output contains all the data you intended.",
         ja =
             "一部のデータが長さ制限を超えているため、すべてのデータを出力することができませんでした。意図したデータが出力結果にすべて" +
                 "入っているかどうかを確認してください。",
-        zhCN = "部分数据超过了长度限制而被忽略，请检查生成的文件是否完整包含您所需要的数据。",
+        zhCN = "部分超出长度限制的数据已被忽略，请检查导出结果是否包含了您所需的全部数据。",
         ru =
-            "Данные, превышающие предельную длину, игнорируются. Пожалуйста, проверьте," +
-                " включает ли ваш вывод все предполагаемые данные.",
+            "Данные, превышающие ограничение по длине, были проигнорированы. Пожалуйста, проверьте," +
+                " содержит ли результат все нужные вам данные.",
         fr =
-            "Les données dépassant la limite de longueur sont ignorées." +
-                " Veuillez vérifier que votre exportation inclut toutes les données prévues.",
+            "Les données dépassant la limite de longueur ont été ignorées." +
+                " Veuillez vérifier que l'export contient bien toutes les données prévues.",
     ),
     SlightRestsFilling(
         en = "Fill short rests",
         ja = "短い休符を埋める",
         zhCN = "填充短休止符",
-        ru = "Заполнить короткие промежутки",
-        fr = "Remplir les courtes périodes de silence",
+        ru = "Заполнить короткие паузы",
+        fr = "Combler les silences courts",
     ),
     SlightRestsFillingDescription(
-        en = "Extend note to fill the short rest between it and its next note",
+        en = "Extend each note to fill the short rest before the next note",
         ja = "ノート同士の間に短い休符が挟まっている場合、前のノートを伸ばして隙間を埋めます",
-        zhCN = "当音符之间存在较短的休止符时，将前一个音符延长来填充休止符",
-        ru = "Расширить ноту, чтобы заполнить короткий промежуток между ней и следующей нотой",
-        fr = "Prolonger la note pour combler le court silence qui la sépare de la note suivante.",
+        zhCN = "当音符之间存在较短的休止符时，将前一个音符延长以填补间隙",
+        ru = "Продлевать ноту, чтобы заполнить короткую паузу перед следующей нотой",
+        fr = "Prolonger la note pour combler le court silence qui la sépare de la suivante.",
     ),
     SlightRestsFillingThresholdLabel(
-        en = "Max length to be processed (exclusive)",
+        en = "Maximum length to fill (exclusive)",
         ja = "長さが入力値未満の場合処理",
         zhCN = "适用该处理的最大长度（不含）",
-        ru = "Максимальная длина, подлежащая обработке (исключительная)",
-        fr = "Longueur maximale à traiter (exclusive)",
+        ru = "Максимальная длина для заполнения (не включительно)",
+        fr = "Longueur maximale à combler (exclusive)",
     ),
     SlightRestsFillingThresholdItem(
         en = "1/{{denominator}} note",
@@ -907,9 +1128,9 @@ enum class Strings(
         fr = "Importation simple",
     ),
     UseSimpleImportDescription(
-        en = "Ignore detail parameters to accelerate importing",
+        en = "Ignore detailed parameters to speed up importing",
         ja = "パラメータをインポートしないことで、より早くインポートする",
-        zhCN = "忽略参数，使导入更快",
+        zhCN = "忽略细节参数以加快导入速度",
         ru = "Игнорировать подробные параметры для ускорения импорта",
         fr = "Ignorer les paramètres détaillés pour accélérer l'importation",
     ),
@@ -921,36 +1142,176 @@ enum class Strings(
         fr = "Conversion par lots",
     ),
     UseMultipleModeDescription(
-        en = "Convert multiple files at once. Every file will be saved separately as a project.",
-        ja = "複数のファイルを一括で変換します。各ファイルはプロジェクトとして別々に保存されます。",
+        en = "Convert multiple files at once. Each file will be saved as a separate project.",
+        ja = "複数のファイルを一度に変換します。各ファイルは別々のプロジェクトとして保存されます。",
         zhCN = "一次性转换多个文件。每个文件将单独保存为一个工程。",
-        ru = "Преобразовать несколько файлов одновременно. Каждый файл будет сохранен отдельно в качестве проекта.",
+        ru = "Преобразовать несколько файлов одновременно. Каждый файл будет сохранён как отдельный проект.",
         fr =
             "Convertir plusieurs fichiers en même temps. " +
-                "Chaque fichier sera enregistré apartment en tant que projet.",
+                "Chaque fichier sera enregistré séparément en tant que projet.",
     ),
     MultipleModeForMultipleFileFormatWarningTitle(
-        en = "You are using the batch conversion mode",
+        en = "You are using batch conversion mode",
         ja = "一括変換モードを使用しています",
         zhCN = "您正在使用批量转换模式",
+        ru = "Вы используете режим пакетного преобразования",
+        fr = "Vous utilisez le mode de conversion par lots",
     ),
     MultipleModeForMultipleFileFormatWarningDescription(
         en =
-            "In the batch conversion mode, every file will be saved separately as a project without being merged.\n" +
-                "Currently you are using this mode with an import format that does not support multiple tracks.\n" +
-                "Please make sure that you don't want to merge the input tracks before continuing.\n" +
-                "If you don't want to use this mode, " +
-                "please return to the Import page and toggle off the \"Batch conversion\" option.",
+            "In batch conversion mode, each file is saved as a separate project and files are not merged.\n" +
+                "You are importing a format that does not support multiple tracks.\n" +
+                "Please make sure you do not want to merge the input tracks before continuing.\n" +
+                "If you do not want to use this mode, " +
+                "return to the Import page and turn off the \"Batch conversion\" option.",
         ja =
-            "一括変換モードでは、各ファイルはマージされずにプロジェクトとして別々に保存されます。\n" +
-                "現在、複数トラックをサポートしていないフォーマットでこのモードを使用しています。\n" +
-                "入力トラックがマージされないことをご確認の上、続行してください。\n" +
-                "このモードを使用したくない場合は、インポートページに戻り、「一括変換」オプションをオフにしてください。",
+            "一括変換モードでは、各ファイルはマージされずに別々のプロジェクトとして保存されます。\n" +
+                "現在、複数トラックをサポートしていない形式でこのモードを使用しています。\n" +
+                "入力トラックをマージしないことを確認してから続行してください。\n" +
+                "このモードを使用しない場合は、インポート画面に戻って「一括変換」オプションをオフにしてください。",
         zhCN =
-            "在批量转换模式下，每个文件将单独保存为一个工程而不会被合并。\n" +
-                "当前您正在此模式下导入只支持单个轨道的格式。\n" +
-                "请确保您不想合并输入轨道后再继续。\n" +
+            "在批量转换模式下，每个文件都会单独保存为一个工程，不会相互合并。\n" +
+                "您当前导入的格式不支持多轨道。\n" +
+                "请确认您不需要合并输入的轨道后再继续。\n" +
                 "如果您不想使用此模式，请返回导入页面并关闭“批量转换”选项。",
+        ru =
+            "В режиме пакетного преобразования каждый файл сохраняется как отдельный проект, файлы не объединяются.\n" +
+                "Сейчас используется формат импорта, который не поддерживает несколько дорожек.\n" +
+                "Перед продолжением убедитесь, что вам не нужно объединять входные дорожки.\n" +
+                "Если вы не хотите использовать этот режим, " +
+                "вернитесь на страницу импорта и отключите опцию \"Пакетное преобразование\".",
+        fr =
+            "En mode de conversion par lots, chaque fichier est enregistré comme un projet séparé, sans fusion.\n" +
+                "Vous importez actuellement un format qui ne prend pas en charge plusieurs pistes.\n" +
+                "Assurez-vous que vous ne souhaitez pas fusionner les pistes importées avant de continuer.\n" +
+                "Si vous ne voulez pas utiliser ce mode, " +
+                "revenez à la page d'importation et désactivez l'option \"Conversion par lots\".",
+    ),
+    AppTagline(
+        en = "Singing voice synthesis project converter",
+        ja = "歌唱合成ソフトウェアのプロジェクト変換ツール",
+        zhCN = "歌声合成工程格式转换工具",
+        ru = "Конвертер проектов для синтезаторов пения",
+        fr = "Convertisseur de projets de synthèse chantée",
+    ),
+    LocalProcessingLabel(
+        en = "Runs locally in your browser",
+        ja = "ブラウザ内でローカル処理",
+        zhCN = "全部在浏览器本地完成",
+        ru = "Работает локально в браузере",
+        fr = "Fonctionne localement dans votre navigateur",
+    ),
+    SwitchToDarkModeTooltip(
+        en = "Switch to dark mode",
+        ja = "ダークモードに切り替え",
+        zhCN = "切换为深色模式",
+        ru = "Переключить на тёмную тему",
+        fr = "Passer en mode sombre",
+    ),
+    SwitchToLightModeTooltip(
+        en = "Switch to light mode",
+        ja = "ライトモードに切り替え",
+        zhCN = "切换为浅色模式",
+        ru = "Переключить на светлую тему",
+        fr = "Passer en mode clair",
+    ),
+    ChooseFilesButton(
+        en = "Choose files",
+        ja = "ファイルを選ぶ",
+        zhCN = "选择文件",
+        ru = "Выбрать файлы",
+        fr = "Choisir des fichiers",
+    ),
+    SupportedFormatsLabel(
+        en = "Supported formats",
+        ja = "対応フォーマット",
+        zhCN = "支持格式",
+        ru = "Поддерживаемые форматы",
+        fr = "Formats pris en charge",
+    ),
+    ShowAllFormats(
+        en = "Show all {{count}} formats",
+        ja = "すべての {{count}} 形式を表示",
+        zhCN = "显示全部 {{count}} 种格式",
+        ru = "Показать все {{count}} форматов",
+        fr = "Afficher les {{count}} formats",
+    ),
+    ShowFewerFormats(
+        en = "Show fewer formats",
+        ja = "表示を減らす",
+        zhCN = "收起格式列表",
+        ru = "Свернуть список",
+        fr = "Réduire la liste",
+    ),
+    ImportOptionsLabel(
+        en = "Import options",
+        ja = "インポート設定",
+        zhCN = "导入选项",
+        ru = "Параметры импорта",
+        fr = "Options d'importation",
+    ),
+    SearchFormatsPlaceholder(
+        en = "Search by name or extension...",
+        ja = "名前または拡張子で検索...",
+        zhCN = "按名称或扩展名搜索...",
+        ru = "Поиск по названию или расширению...",
+        fr = "Rechercher par nom ou extension...",
+    ),
+    NoMatchingFormats(
+        en = "No matching formats",
+        ja = "該当する形式がありません",
+        zhCN = "没有匹配的格式",
+        ru = "Нет подходящих форматов",
+        fr = "Aucun format correspondant",
+    ),
+    ImportedProjectsLabel(
+        en = "{{count}} project(s) loaded",
+        ja = "{{count}} 個のプロジェクトを読み込みました",
+        zhCN = "已载入 {{count}} 个工程",
+        ru = "Загружено проектов: {{count}}",
+        fr = "{{count}} projet(s) chargé(s)",
+    ),
+    ConversionRouteLabel(
+        en = "Conversion route",
+        ja = "変換ルート",
+        zhCN = "转换路线",
+        ru = "Маршрут конвертации",
+        fr = "Parcours de conversion",
+    ),
+    ActiveOptionsLabel(
+        en = "{{count}} options enabled",
+        ja = "{{count}} 件のオプションを有効化",
+        zhCN = "已启用 {{count}} 项设置",
+        ru = "Активных параметров: {{count}}",
+        fr = "{{count}} option(s) activée(s)",
+    ),
+    ExportFilesLabel(
+        en = "Generated files",
+        ja = "生成されたファイル",
+        zhCN = "生成的文件",
+        ru = "Созданные файлы",
+        fr = "Fichiers générés",
+    ),
+    ExportSuccessSubtitle(
+        en = "Your project has been converted and is ready to download.",
+        ja = "プロジェクトの変換が完了しました。ダウンロードできます。",
+        zhCN = "工程转换完成，可以下载了。",
+        ru = "Проект сконвертирован и готов к загрузке.",
+        fr = "Votre projet a été converti et est prêt à être téléchargé.",
+    ),
+    DownloadFileTooltip(
+        en = "Download this file",
+        ja = "このファイルをダウンロード",
+        zhCN = "下载此文件",
+        ru = "Скачать этот файл",
+        fr = "Télécharger ce fichier",
+    ),
+    BackButton(
+        en = "Back",
+        ja = "戻る",
+        zhCN = "返回",
+        ru = "Назад",
+        fr = "Retour",
     ),
     ;
 

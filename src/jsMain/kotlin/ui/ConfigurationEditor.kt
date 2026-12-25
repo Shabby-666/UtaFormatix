@@ -23,8 +23,7 @@ import core.process.zoom
 import core.util.runCatchingCancellable
 import core.util.runIf
 import core.util.runIfAllNotNull
-import csstype.px
-import emotion.react.css
+import csstype.ClassName
 import kotlinx.browser.window
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -33,13 +32,17 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import mui.icons.material.ArrowForward
 import mui.material.Button
 import mui.material.ButtonColor
 import mui.material.ButtonVariant
+import mui.material.Typography
+import mui.material.styles.TypographyVariant
 import org.w3c.dom.get
 import react.ChildrenBuilder
 import react.Props
 import react.dom.html.ReactHTML.div
+import react.dom.html.ReactHTML.span
 import react.useMemo
 import react.useState
 import ui.common.DialogErrorState
@@ -47,9 +50,10 @@ import ui.common.DialogWarningState
 import ui.common.ProgressProps
 import ui.common.SubState
 import ui.common.errorDialog
+import ui.common.formatIcon
+import ui.common.pageHeader
 import ui.common.progress
 import ui.common.scopedFC
-import ui.common.title
 import ui.common.warningDialog
 import ui.configuration.ChinesePinyinConversionBlock
 import ui.configuration.JapaneseLyricsConversionBlock
@@ -239,58 +243,109 @@ val ConfigurationEditor =
             dialogError = dialogError.copy(isShowing = false)
         }
 
-        title(Strings.ConfigurationEditorCaption)
-        JapaneseLyricsConversionBlock {
-            this.projects = props.projects
-            this.outputFormat = props.outputFormat
-            initialState = japaneseLyricsConversion
-            submitState = setJapaneseLyricsConversion
+        pageHeader(
+            titleKey = Strings.ConfigurationEditorCaption,
+            subtitle = string(Strings.ConversionRouteLabel),
+        )
+        buildPipeline(props)
+        var sectionNumber = 0
+
+        fun ChildrenBuilder.configCard(block: ChildrenBuilder.() -> Unit) {
+            sectionNumber++
+            div {
+                className = ClassName("uf-config-section")
+                span {
+                    className = ClassName("uf-config-number")
+                    +if (sectionNumber < 10) "0$sectionNumber" else sectionNumber.toString()
+                }
+                div {
+                    className = ClassName("uf-config-content")
+                    block()
+                }
+            }
         }
-        ChinesePinyinConversionBlock {
-            initialState = chinesePinyinConversion
-            submitState = setChinesePinyinConversion
+        configCard {
+            JapaneseLyricsConversionBlock {
+                this.projects = props.projects
+                this.outputFormat = props.outputFormat
+                initialState = japaneseLyricsConversion
+                submitState = setJapaneseLyricsConversion
+            }
         }
-        LyricsReplacementBlock {
-            initialState = lyricsReplacement
-            submitState = setLyricsReplacement
+        configCard {
+            ChinesePinyinConversionBlock {
+                initialState = chinesePinyinConversion
+                submitState = setChinesePinyinConversion
+            }
         }
-        LyricsMappingBlock {
-            initialState = lyricsMapping
-            submitState = setLyricsMapping
+        configCard {
+            LyricsReplacementBlock {
+                initialState = lyricsReplacement
+                submitState = setLyricsReplacement
+            }
+        }
+        configCard {
+            LyricsMappingBlock {
+                initialState = lyricsMapping
+                submitState = setLyricsMapping
+            }
         }
         if (phonemesConversion.isAvailable) {
-            PhonemesConversionBlock {
-                this.sourceFormat = props.projects.first().format
-                this.targetFormat = props.outputFormat
-                initialState = phonemesConversion
-                submitState = setPhonemesConversion
+            configCard {
+                PhonemesConversionBlock {
+                    this.sourceFormat = props.projects.first().format
+                    this.targetFormat = props.outputFormat
+                    initialState = phonemesConversion
+                    submitState = setPhonemesConversion
+                }
             }
         }
-        SlightRestsFillingBlock {
-            initialState = slightRestsFilling
-            submitState = setSlightRestsFilling
+        configCard {
+            SlightRestsFillingBlock {
+                initialState = slightRestsFilling
+                submitState = setSlightRestsFilling
+            }
         }
         if (pitchConversion.isAvailable) {
-            PitchConversionBlock {
-                initialState = pitchConversion
-                submitState = setPitchConversion
+            configCard {
+                PitchConversionBlock {
+                    initialState = pitchConversion
+                    submitState = setPitchConversion
+                }
             }
         }
-        ProjectZoomBlock {
-            this.projects = props.projects
-            initialState = projectZoom
-            submitState = setProjectZoom
+        configCard {
+            ProjectZoomBlock {
+                this.projects = props.projects
+                initialState = projectZoom
+                submitState = setProjectZoom
+            }
         }
         if (projectSplit.isAvailable) {
-            ProjectSplitBlock {
-                initialState = projectSplit
-                submitState = setProjectSplit
+            configCard {
+                ProjectSplitBlock {
+                    initialState = projectSplit
+                    submitState = setProjectSplit
+                }
             }
         }
+        val enabledCount =
+            listOf(
+                japaneseLyricsConversion.isOn,
+                chinesePinyinConversion.isOn,
+                lyricsReplacement.isOn,
+                lyricsMapping.isOn,
+                phonemesConversion.isOn,
+                slightRestsFilling.isOn,
+                pitchConversion.isOn,
+                projectZoom.isOn,
+                projectSplit.isOn,
+            ).count { it }
         buildNextButton(
             scope,
             props,
             isEnabled = isReady(),
+            activeOptionsLabel = string(Strings.ActiveOptionsLabel, "count" to enabledCount.toString()),
             japaneseLyricsConversion,
             chinesePinyinConversion,
             lyricsReplacement,
@@ -314,10 +369,23 @@ val ConfigurationEditor =
         multipleModeWarning(props.projects, props.outputFormat)
     }
 
+private fun ChildrenBuilder.buildPipeline(props: ConfigurationEditorProps) {
+    val sourceFormat = props.projects.first().format
+    div {
+        className = ClassName("uf-route")
+        formatIcon(sourceFormat)
+        +sourceFormat.displayName
+        ArrowForward { className = ClassName("uf-route-arrow") }
+        formatIcon(props.outputFormat)
+        +props.outputFormat.displayName
+    }
+}
+
 private fun ChildrenBuilder.buildNextButton(
     scope: CoroutineScope,
     props: ConfigurationEditorProps,
     isEnabled: Boolean,
+    activeOptionsLabel: String,
     japaneseLyricsConversion: JapaneseLyricsConversionState,
     chinesePinyinConversion: ChinesePinyinConversionState,
     lyricsReplacement: LyricsReplacementState,
@@ -331,11 +399,13 @@ private fun ChildrenBuilder.buildNextButton(
     onDialogError: (DialogErrorState) -> Unit,
 ) {
     div {
-        css {
-            marginTop = 48.px
+        className = ClassName("uf-bottom-actions")
+        Typography {
+            variant = TypographyVariant.body2
+            +activeOptionsLabel
         }
         Button {
-            color = ButtonColor.primary
+            color = ButtonColor.secondary
             variant = ButtonVariant.contained
             disabled = !isEnabled
             onClick = {

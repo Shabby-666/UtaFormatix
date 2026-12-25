@@ -5,6 +5,12 @@ import core.model.Tempo
 
 fun Double.bpmToSecPerTick() = 60.0 / TICKS_IN_BEAT / this
 
+/**
+ * Builds a [TickTimeTransformer] for this tempo list, which may be unsorted or empty.
+ */
+fun List<Tempo>.toTickTimeTransformer(): TickTimeTransformer =
+    TickTimeTransformer(sortedBy { it.tickPosition }.ifEmpty { listOf(Tempo.default) })
+
 class TickTimeTransformer(
     tempos: List<Tempo>,
 ) {

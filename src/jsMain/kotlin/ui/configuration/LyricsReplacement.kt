@@ -2,6 +2,7 @@ package ui.configuration
 
 import core.process.lyrics.LyricsReplacementRequest
 import csstype.AlignSelf
+import csstype.Color
 import csstype.Display
 import csstype.Length
 import csstype.Margin
@@ -40,7 +41,6 @@ import react.ElementType
 import react.create
 import react.dom.html.ReactHTML.div
 import ui.LyricsReplacementState
-import ui.appTheme
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC
@@ -149,7 +149,7 @@ private fun ChildrenBuilder.buildLyricsReplacementItem(
         }
         Typography {
             css {
-                color = appTheme.palette.secondary.main
+                color = Color("var(--uf-accent-text)")
                 alignSelf = AlignSelf.center
             }
             variant = TypographyVariant.subtitle2

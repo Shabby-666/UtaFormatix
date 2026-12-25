@@ -1,56 +1,49 @@
 package ui
 
 import core.model.Format
-import core.model.Format.Ccs
-import core.model.Format.Dv
-import core.model.Format.MusicXml
-import core.model.Format.Ppsf
-import core.model.Format.S5p
-import core.model.Format.StandardMid
-import core.model.Format.Svp
-import core.model.Format.Tlp
-import core.model.Format.Tssln
-import core.model.Format.UfData
-import core.model.Format.Ust
-import core.model.Format.Ustx
-import core.model.Format.VocaloidMid
-import core.model.Format.Vpr
-import core.model.Format.Vsq
-import core.model.Format.Vsqx
 import core.model.ImportWarning
 import core.model.Project
-import csstype.FontWeight
-import csstype.px
-import emotion.react.css
+import csstype.ClassName
 import kotlinx.browser.window
 import kotlinx.js.jso
+import mui.icons.material.Search
 import mui.material.Alert
 import mui.material.AlertColor
 import mui.material.AlertTitle
-import mui.material.Avatar
-import mui.material.ListItem
-import mui.material.ListItemButton
-import mui.material.ListItemText
+import mui.material.FormControlVariant
+import mui.material.InputAdornment
+import mui.material.InputAdornmentPosition
+import mui.material.Size
+import mui.material.StandardTextFieldProps
+import mui.material.TextField
 import mui.material.Typography
 import mui.material.styles.TypographyVariant
 import react.ChildrenBuilder
 import react.FC
 import react.Props
-import react.ReactNode
 import react.create
+import react.dom.aria.AriaRole
 import react.dom.html.ReactHTML.div
-import ui.common.title
+import react.dom.html.ReactHTML.span
+import react.useState
+import ui.common.formatIcon
+import ui.common.pageHeader
+import ui.common.sectionHeader
 import ui.strings.Strings
 import ui.strings.string
 
+private const val MAX_WARNINGS = 20
+
 val OutputFormatSelector =
     FC<OutputFormatSelectorProps> { props ->
-        title(Strings.SelectOutputFormatCaption)
+        var query by useState("")
+        pageHeader(
+            titleKey = Strings.SelectOutputFormatCaption,
+            subtitle = string(Strings.ImportedProjectsLabel, "count" to props.projects.size.toString()),
+        )
         buildImportWarnings(props)
-        buildFormatList(props)
+        buildFormatList(props, query) { query = it }
     }
-
-private const val MAX_WARNINGS = 20
 
 private fun ChildrenBuilder.buildImportWarnings(props: OutputFormatSelectorProps) {
     val importWarnings =
@@ -60,61 +53,121 @@ private fun ChildrenBuilder.buildImportWarnings(props: OutputFormatSelectorProps
     if (importWarnings.isEmpty()) return
     val multipleMode = props.projects.size > 1
 
-    Alert {
-        severity = AlertColor.warning
-        AlertTitle { +string(Strings.ImportWarningTitle) }
-        importWarnings
-            .take(MAX_WARNINGS)
-            .map {
-                if (multipleMode) {
-                    val (fileName, warning) = it
-                    "($fileName) ${warning.text}"
-                } else {
-                    it.second.text
+    div {
+        className = ClassName("uf-section")
+        Alert {
+            severity = AlertColor.warning
+            AlertTitle { +string(Strings.ImportWarningTitle) }
+            importWarnings
+                .take(MAX_WARNINGS)
+                .map {
+                    if (multipleMode) {
+                        val (fileName, warning) = it
+                        "($fileName) ${warning.text}"
+                    } else {
+                        it.second.text
+                    }
+                }.forEach {
+                    div { +it }
                 }
-            }.forEach {
-                div { +it }
+            if (importWarnings.size > MAX_WARNINGS) {
+                div { +"..." }
             }
-        if (importWarnings.size > MAX_WARNINGS) {
-            div { +"..." }
         }
     }
 }
 
-private fun ChildrenBuilder.buildFormatList(props: OutputFormatSelectorProps) {
-    mui.material.List {
-        for (format in props.formats) {
-            ListItem {
-                ListItemButton {
-                    onClick = {
-                        // reset configs when opening ConfigurationEditor from this screen
+private fun ChildrenBuilder.buildFormatList(
+    props: OutputFormatSelectorProps,
+    query: String,
+    onQueryChange: (String) -> Unit,
+) {
+    val keyword = query.trim().lowercase()
+    val filtered =
+        props.formats.filter { format ->
+            keyword.isEmpty() ||
+                format.displayName.lowercase().contains(keyword) ||
+                format.extension.lowercase().contains(keyword) ||
+                format.otherExtensions.any { it.lowercase().contains(keyword) } ||
+                format.description
+                    .orEmpty()
+                    .lowercase()
+                    .contains(keyword)
+        }
+
+    div {
+        className = ClassName("uf-section")
+        sectionHeader(
+            title = string(Strings.SupportedFormatsLabel),
+            count = "${filtered.size} / ${props.formats.size}",
+        )
+        div {
+            className = ClassName("uf-search")
+            TextField {
+                value = query
+                placeholder = string(Strings.SearchFormatsPlaceholder)
+                variant = FormControlVariant.outlined
+                size = Size.small
+                fullWidth = true
+                (this.unsafeCast<StandardTextFieldProps>()).InputProps =
+                    jso {
+                        startAdornment =
+                            InputAdornment.create {
+                                position = InputAdornmentPosition.start
+                                Search()
+                            }
+                    }
+                (this.unsafeCast<StandardTextFieldProps>()).onChange = { event ->
+                    onQueryChange(event.target.asDynamic().value as String)
+                }
+            }
+        }
+        if (filtered.isEmpty()) {
+            Typography {
+                variant = TypographyVariant.body2
+                +string(Strings.NoMatchingFormats)
+            }
+        } else {
+            div {
+                className = ClassName("uf-format-list")
+                filtered.forEach { format ->
+                    formatRow(format) {
                         window.localStorage.removeItem("currentConfigs")
                         props.onSelected(format)
                     }
-                    style = jso { padding = 24.px }
-                    Avatar {
-                        style =
-                            jso {
-                                width = 96.px
-                                height = 96.px
-                            }
-                        src = format.iconPath.orEmpty()
-                    }
-                    div {
-                        css {
-                            marginLeft = 24.px
-                        }
-                        ListItemText {
-                            primary =
-                                Typography.create {
-                                    variant = TypographyVariant.h4
-                                    style = jso { fontWeight = FontWeight.lighter }
+                }
+            }
+        }
+    }
+}
 
-                                    +format.displayName
-                                }
-                            secondary = ReactNode(format.description.orEmpty())
-                        }
-                    }
+private fun ChildrenBuilder.formatRow(
+    format: Format,
+    onSelected: () -> Unit,
+) {
+    div {
+        className = ClassName("uf-format-row")
+        role = AriaRole.button
+        tabIndex = 0
+        onClick = { onSelected() }
+        onKeyDown = { event ->
+            if (event.key == "Enter" || event.key == " ") onSelected()
+        }
+        formatIcon(format)
+        div {
+            className = ClassName("uf-format-row-body")
+            div {
+                className = ClassName("uf-format-row-name")
+                +format.displayName
+                span {
+                    className = ClassName("uf-extension")
+                    +format.extensionLabel
+                }
+            }
+            format.description?.let { description ->
+                div {
+                    className = ClassName("uf-format-row-desc")
+                    +description
                 }
             }
         }
@@ -170,48 +223,6 @@ private val ImportWarning.text: String
                     "dataVersion" to dataVersion,
                     "currentVersion" to currentVersion,
                 )
-        }
-
-private val Format.description: String?
-    get() =
-        when (this) {
-            VocaloidMid -> Strings.VocaloidMidiFormatDescription
-            Vsqx -> Strings.VsqxFormatDescription
-            Vpr -> Strings.VprFormatDescription
-            Ust -> Strings.UstFormatDescription
-            Ustx -> Strings.UstxFormatDescription
-            Ccs -> Strings.CcsFormatDescription
-            Svp -> Strings.SvpFormatDescription
-            S5p -> Strings.S5pFormatDescription
-            MusicXml -> Strings.MusicXmlFormatDescription
-            Dv -> Strings.DvFormatDescription
-            Vsq -> Strings.VsqFormatDescription
-            Ppsf -> null
-            StandardMid -> Strings.StandardMidDescription
-            UfData -> Strings.UfDataFormatDescription
-            Tssln -> Strings.VoiSonaFormatDescription
-            Tlp -> Strings.TlpFormatDescription
-        }?.let { string(it) }
-
-private val Format.iconPath: String?
-    get() =
-        when (this) {
-            VocaloidMid -> Resources.vocaloidMidIcon
-            Vsqx -> Resources.vsqxIcon
-            Vpr -> Resources.vprIcon
-            Ust -> Resources.ustIcon
-            Ustx -> Resources.ustxIcon
-            Ccs -> Resources.ccsIcon
-            Svp -> Resources.svpIcon
-            S5p -> Resources.s5pIcon
-            MusicXml -> Resources.ccsIcon
-            Dv -> Resources.dvIcon
-            Vsq -> Resources.vsqIcon
-            Ppsf -> null
-            StandardMid -> Resources.standardMidiIcon
-            UfData -> Resources.ufdataIcon
-            Tssln -> Resources.tsslnIcon
-            Tlp -> Resources.tlpIcon
         }
 
 external interface OutputFormatSelectorProps : Props {

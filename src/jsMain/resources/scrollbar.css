@@ -1,15 +1,15 @@
 ::-webkit-scrollbar {
-    background: #ffffff1f;
-    border-radius: 3px;
-    width: 12px;
+  background: var(--uf-border, rgba(255, 255, 255, 0.1));
+  border-radius: 3px;
+  width: 12px;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #ffffff3f;
-    border-radius: 6px;
+  background: var(--uf-border-strong, rgba(255, 255, 255, 0.18));
+  border-radius: 6px;
 }
 
 * {
-    scrollbar-color: #ffffff3f #ffffff1f;
-    scrollbar-width: thin;
+  scrollbar-color: var(--uf-border-strong, rgba(255, 255, 255, 0.18)) var(--uf-border, rgba(255, 255, 255, 0.1));
+  scrollbar-width: thin;
 }
