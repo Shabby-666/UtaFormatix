@@ -30,9 +30,5 @@ config.module.rules.push({
     loader: 'raw-loader'
 }, {
     test: /\.(png|jpe?g|gif)$/i,
-    use: [
-        {
-            loader: 'file-loader',
-        },
-    ],
+    type: 'asset/inline',
 });
