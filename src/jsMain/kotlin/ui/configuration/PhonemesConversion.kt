@@ -1,6 +1,7 @@
 package ui.configuration
 
 import core.model.Format
+import core.model.PhonemesConversionState
 import core.process.phonemes.PhonemesMappingRequest
 import csstype.AlignItems
 import csstype.Display
@@ -34,7 +35,6 @@ import mui.material.styles.TypographyVariant
 import react.ChildrenBuilder
 import react.create
 import react.dom.html.ReactHTML.div
-import ui.PhonemesConversionState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

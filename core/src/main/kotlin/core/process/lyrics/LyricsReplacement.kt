@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalJsExport::class)
+
 package core.process.lyrics
 
 import core.model.Format
@@ -8,6 +10,7 @@ import core.process.validateNotes
 import core.util.runIf
 import kotlinx.serialization.Serializable
 
+@JsExport
 @Serializable
 data class LyricsReplacementRequest(
     val items: List<Item> = listOf(Item()),

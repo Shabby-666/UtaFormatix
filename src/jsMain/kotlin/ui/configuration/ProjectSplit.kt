@@ -1,5 +1,6 @@
 package ui.configuration
 
+import core.model.ProjectSplitState
 import csstype.Length
 import csstype.Margin
 import csstype.VerticalAlign
@@ -26,7 +27,6 @@ import mui.system.sx
 import react.ChildrenBuilder
 import react.ReactNode
 import react.dom.html.ReactHTML.div
-import ui.ProjectSplitState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

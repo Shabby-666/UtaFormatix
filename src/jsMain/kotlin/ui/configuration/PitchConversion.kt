@@ -1,5 +1,6 @@
 package ui.configuration
 
+import core.model.PitchConversionState
 import csstype.VerticalAlign
 import kotlinx.js.jso
 import mui.icons.material.ErrorOutline
@@ -8,7 +9,6 @@ import mui.material.Tooltip
 import mui.material.TooltipPlacement
 import react.ReactNode
 import react.dom.html.ReactHTML.div
-import ui.PitchConversionState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

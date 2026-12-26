@@ -1,34 +1,35 @@
 package ui
 
+import core.model.ChinesePinyinConversionState
+import core.model.Configs
 import core.model.ExportResult
 import core.model.Feature
 import core.model.FeatureConfig
 import core.model.Format
+import core.model.JapaneseLyricsConversionState
 import core.model.JapaneseLyricsType
+import core.model.LyricsMappingState
+import core.model.LyricsReplacementState
+import core.model.PhonemesConversionState
+import core.model.PitchConversionState
 import core.model.Project
-import core.model.TICKS_IN_FULL_NOTE
+import core.model.ProjectSplitState
+import core.model.ProjectZoomState
+import core.model.SlightRestsFillingState
 import core.process.RESTS_FILLING_MAX_LENGTH_DENOMINATOR_DEFAULT
-import core.process.evalFractionOrNull
-import core.process.fillRests
+import core.process.applyConfigs
+import core.process.buildFeatureConfigs
+import core.process.deduplicateFileNames
 import core.process.lyrics.LyricsMappingRequest
 import core.process.lyrics.LyricsReplacementRequest
-import core.process.lyrics.chinese.convertChineseLyricsToPinyin
-import core.process.lyrics.japanese.convertJapaneseLyrics
-import core.process.lyrics.mapLyrics
-import core.process.lyrics.replaceLyrics
 import core.process.phonemes.PhonemesMappingRequest
-import core.process.phonemes.mapPhonemes
 import core.process.projectZoomFactorOptions
-import core.process.zoom
 import core.util.runCatchingCancellable
-import core.util.runIf
-import core.util.runIfAllNotNull
 import csstype.ClassName
 import kotlinx.browser.window
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -48,7 +49,6 @@ import react.useState
 import ui.common.DialogErrorState
 import ui.common.DialogWarningState
 import ui.common.ProgressProps
-import ui.common.SubState
 import ui.common.errorDialog
 import ui.common.formatIcon
 import ui.common.pageHeader
@@ -448,51 +448,6 @@ private fun process(
     scope.launch {
         runCatchingCancellable {
             val format = props.outputFormat
-            val results =
-                props.projects.mapIndexed { index, inputProject ->
-                    setProgress(ProgressProps(isShowing = true, total = props.projects.size, current = index + 1))
-                    val project =
-                        inputProject
-                            .runIf(japaneseLyricsConversion.isOn) {
-                                val fromType = japaneseLyricsConversion.fromType
-                                val toType = japaneseLyricsConversion.toType
-                                runIfAllNotNull(fromType, toType) { nonNullFromType, nonNullToType ->
-                                    convertJapaneseLyrics(
-                                        copy(japaneseLyricsType = nonNullFromType),
-                                        nonNullToType,
-                                        format,
-                                    )
-                                }
-                            }.runIf(chinesePinyinConversion.isOn) {
-                                convertChineseLyricsToPinyin(this)
-                            }.runIf(lyricsReplacement.isOn) {
-                                replaceLyrics(lyricsReplacement.request)
-                            }.runIf(lyricsMapping.isOn) {
-                                mapLyrics(lyricsMapping.request)
-                            }.runIf(slightRestsFilling.isOn) {
-                                fillRests(slightRestsFilling.excludedMaxLength)
-                            }.runIf(projectZoom.isOn) {
-                                zoom(projectZoom.factorValue)
-                            }.mapPhonemes(phonemesConversion.resolvedMappingRequest)
-
-                    val featureConfigs =
-                        buildList {
-                            if (pitchConversion.isOn) add(FeatureConfig.ConvertPitch)
-                            if (projectSplit.isOn) {
-                                add(
-                                    FeatureConfig.SplitProject(projectSplit.maxTrackCountInput.toInt()),
-                                )
-                            }
-                        }.filter {
-                            it.type.isAvailable.invoke(project) &&
-                                format.availableFeaturesForGeneration.contains(it.type)
-                        }
-
-                    delay(100)
-                    val result = format.generator.invoke(project, featureConfigs)
-                    console.log("Finished processing project ${project.name}. ${index + 1}/${props.projects.size}")
-                    result
-                }
             val currentConfigs =
                 Configs(
                     japaneseLyricsConversion,
@@ -505,23 +460,19 @@ private fun process(
                     projectSplit,
                     phonemesConversion,
                 )
+            val results =
+                props.projects.mapIndexed { index, inputProject ->
+                    setProgress(ProgressProps(isShowing = true, total = props.projects.size, current = index + 1))
+                    val project = applyConfigs(inputProject, format, currentConfigs)
+                    val featureConfigs = buildFeatureConfigs(project, format, currentConfigs)
+                    delay(100)
+                    val result = format.generator.invoke(project, featureConfigs)
+                    console.log("Finished processing project ${project.name}. ${index + 1}/${props.projects.size}")
+                    result
+                }
             window.localStorage.setItem("currentConfigs", json.encodeToString(currentConfigs))
 
-            // adjust results to make every fileName unique
-            val adjustedResults =
-                results.mapIndexed { index, result ->
-                    val fileName = result.fileName
-                    val adjustedFileName =
-                        if (results.any { it != result && it.fileName == fileName }) {
-                            val extension = fileName.substringAfterLast(".")
-                            val name = fileName.substringBeforeLast(".")
-                            "$name-$index.$extension"
-                        } else {
-                            fileName
-                        }
-                    ExportResult(blob = result.blob, fileName = adjustedFileName, notifications = result.notifications)
-                }
-
+            val adjustedResults = deduplicateFileNames(results)
             props.onFinished.invoke(adjustedResults, format)
         }.onFailure { t ->
             console.log(t)
@@ -568,126 +519,3 @@ external interface ConfigurationEditorProps : Props {
     var outputFormat: Format
     var onFinished: (List<ExportResult>, Format) -> Unit
 }
-
-@Serializable
-data class JapaneseLyricsConversionState(
-    val isOn: Boolean,
-    val detectedType: JapaneseLyricsType,
-    val fromType: JapaneseLyricsType?,
-    val toType: JapaneseLyricsType?,
-) : SubState() {
-    override val isReady: Boolean get() = if (isOn) fromType != null && toType != null else true
-}
-
-@Serializable
-data class ChinesePinyinConversionState(
-    val isOn: Boolean,
-) : SubState()
-
-@Serializable
-data class LyricsReplacementState(
-    val isOn: Boolean,
-    val request: LyricsReplacementRequest,
-) : SubState() {
-    override val isReady: Boolean get() = if (isOn) request.isValid else true
-}
-
-@Serializable
-data class LyricsMappingState(
-    val isOn: Boolean,
-    val presetName: String?,
-    val request: LyricsMappingRequest,
-) : SubState() {
-    override val isReady: Boolean get() = if (isOn) request.isValid else true
-
-    fun updatePresetName() =
-        when {
-            presetName == null -> this
-            LyricsMappingRequest.findPreset(presetName) == request -> this
-            else -> copy(presetName = null)
-        }
-}
-
-@Serializable
-data class PhonemesConversionState(
-    val isAvailable: Boolean,
-    val isOn: Boolean,
-    val useMapping: Boolean,
-    val mappingPresetName: String?,
-    val mappingRequest: PhonemesMappingRequest,
-) : SubState() {
-    override val isReady: Boolean get() = if (isAvailable && isOn && useMapping) mappingRequest.isValid else true
-
-    val resolvedMappingRequest: PhonemesMappingRequest?
-        get() =
-            if (isOn) {
-                if (useMapping) {
-                    mappingRequest
-                } else {
-                    PhonemesMappingRequest("")
-                }
-            } else {
-                null
-            }
-
-    fun updatePresetName() =
-        when {
-            mappingPresetName == null -> this
-            PhonemesMappingRequest.findPreset(mappingPresetName) == mappingRequest -> this
-            else -> copy(mappingPresetName = null)
-        }
-}
-
-@Serializable
-data class SlightRestsFillingState(
-    val isOn: Boolean,
-    val excludedMaxLengthDenominator: Int,
-) : SubState() {
-    val excludedMaxLength: Long
-        get() = (TICKS_IN_FULL_NOTE / excludedMaxLengthDenominator).toLong()
-}
-
-@Serializable
-data class PitchConversionState(
-    val isAvailable: Boolean,
-    val isOn: Boolean,
-) : SubState()
-
-@Serializable
-data class ProjectZoomState(
-    val isOn: Boolean,
-    val factor: String,
-    val hasWarning: Boolean,
-) : SubState() {
-    val factorValue: Double
-        get() = factor.evalFractionOrNull()!!
-}
-
-@Serializable
-data class ProjectSplitState(
-    val isAvailable: Boolean,
-    val isOn: Boolean,
-    val maxTrackCountInput: String,
-) : SubState() {
-    override val isReady: Boolean
-        get() =
-            if (isOn) {
-                val maxTrackCount = maxTrackCountInput.toIntOrNull()
-                maxTrackCount != null && maxTrackCount > 0
-            } else {
-                true
-            }
-}
-
-@Serializable
-data class Configs(
-    val japaneseLyricsConversion: JapaneseLyricsConversionState,
-    val chinesePinyinConversion: ChinesePinyinConversionState,
-    val lyricsReplacement: LyricsReplacementState,
-    val lyricsMapping: LyricsMappingState,
-    val slightRestsFilling: SlightRestsFillingState,
-    val pitchConversion: PitchConversionState,
-    val projectZoom: ProjectZoomState,
-    val projectSplit: ProjectSplitState,
-    val phonemesConversion: PhonemesConversionState,
-)

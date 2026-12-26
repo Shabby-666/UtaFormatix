@@ -86,6 +86,7 @@ val App =
                                 saveThemeMode(nextMode)
                             },
                             pushStage = { pushStage(it) },
+                            onGoHome = { popToStage(0) },
                             onChangeLanguage = { language = it },
                         )
                         buildNavigation(
@@ -115,6 +116,7 @@ private fun ChildrenBuilder.buildAppBar(
     themeMode: ThemeMode,
     onToggleTheme: () -> Unit,
     pushStage: (StageInfo) -> Unit,
+    onGoHome: () -> Unit,
     onChangeLanguage: (Language) -> Unit,
 ) {
     AppBar {
@@ -124,6 +126,16 @@ private fun ChildrenBuilder.buildAppBar(
         Toolbar {
             div {
                 className = ClassName("uf-brand")
+                role = react.dom.aria.AriaRole.button
+                tabIndex = 0
+                title = string(Strings.BackButton)
+                onClick = { onGoHome() }
+                onKeyDown = { event ->
+                    if (event.key == "Enter" || event.key == " ") {
+                        event.preventDefault()
+                        onGoHome()
+                    }
+                }
                 span {
                     className = ClassName("uf-brand-name")
                     +APP_NAME

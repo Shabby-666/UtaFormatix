@@ -501,21 +501,11 @@ enum class Strings(
         fr = "Déposer les fichiers ou Cliquer ici pour importer",
     ),
     ImportFileSubDescription(
-        en =
-            "Supported file types: VSQX, VPR, VPRX, VSQ, MID, USTs," +
-                " USTX, CCS, MUSICXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
-        ja =
-            "サポートされているファイル形式：VSQX、VPR、VPRX、VSQ、MID、UST（複数可）、" +
-                "USTX、CCS、MUSICXML、XML、SVP、S5P、DV、PPSF（NT）、TSSLN、UFDATA",
-        zhCN =
-            "支持的文件类型：VSQX、VPR、VPRX、VSQ、MID、UST（允许复数个）、" +
-                "USTX、CCS、MUSICXML、XML、SVP、S5P、DV、PPSF（NT）、TSSLN、UFDATA",
-        ru =
-            "Поддерживаемые форматы файлов: VSQx, VPR, VPRX, VSQ, MID, UST," +
-                " USTX, CCS, MusicXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
-        fr =
-            "Types de fichiers pris en charge : VSQX, VPR, VPRX, VSQ, MID, USTs," +
-                " USTX, CCS, MUSICXML, XML, SVP, S5P, DV, PPSF(NT), TSSLN, UFDATA",
+        en = "Supported project file types (see full list below)",
+        ja = "対応するプロジェクトファイル形式（下の一覧を参照）",
+        zhCN = "支持的工程文件类型（完整列表见下方）",
+        ru = "Поддерживаемые типы файлов проектов (полный список ниже)",
+        fr = "Types de fichiers de projet pris en charge (liste complète ci-dessous)",
     ),
     UnsupportedFileTypeImportError(
         en = "Unsupported file type",
