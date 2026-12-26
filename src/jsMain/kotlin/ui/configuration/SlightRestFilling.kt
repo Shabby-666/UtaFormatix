@@ -1,5 +1,6 @@
 package ui.configuration
 
+import core.model.SlightRestsFillingState
 import core.process.restsFillingMaxLengthDenominatorOptions
 import csstype.Length
 import csstype.Margin
@@ -28,7 +29,6 @@ import mui.system.sx
 import react.ChildrenBuilder
 import react.ReactNode
 import react.dom.html.ReactHTML.div
-import ui.SlightRestsFillingState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

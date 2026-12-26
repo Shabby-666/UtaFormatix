@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalJsExport::class)
+
 package core.process.lyrics
 
 import core.model.Note
@@ -7,6 +9,7 @@ import core.process.validateNotes
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
+@JsExport
 @Serializable
 data class LyricsMappingRequest(
     val mapText: String = "",

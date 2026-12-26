@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalJsExport::class)
+
 package core.process.phonemes
 
 import core.external.require
@@ -10,6 +12,7 @@ import core.process.validateNotes
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
+@JsExport
 @Serializable
 data class PhonemesMappingRequest(
     val mapText: String = "",

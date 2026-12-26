@@ -1,8 +1,8 @@
 package ui.configuration
 
+import core.model.ChinesePinyinConversionState
 import mui.material.FormGroup
 import react.dom.html.ReactHTML.div
-import ui.ChinesePinyinConversionState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

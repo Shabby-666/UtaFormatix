@@ -1,6 +1,7 @@
 package ui.configuration
 
 import core.model.Project
+import core.model.ProjectZoomState
 import core.process.needWarningZoom
 import core.process.projectZoomFactorOptions
 import csstype.Length
@@ -31,7 +32,6 @@ import mui.system.sx
 import react.ChildrenBuilder
 import react.ReactNode
 import react.dom.html.ReactHTML.div
-import ui.ProjectZoomState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

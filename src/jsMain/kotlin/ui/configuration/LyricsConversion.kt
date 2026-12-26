@@ -1,6 +1,7 @@
 package ui.configuration
 
 import core.model.Format
+import core.model.JapaneseLyricsConversionState
 import core.model.JapaneseLyricsType
 import core.model.Project
 import csstype.Length
@@ -21,7 +22,6 @@ import mui.material.styles.TypographyVariant
 import react.ChildrenBuilder
 import react.create
 import react.dom.html.ReactHTML.div
-import ui.JapaneseLyricsConversionState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

@@ -1,4 +1,29 @@
-# UtaFormatix - Release Notes
+# UtaFormatixPlus - Release Notes
+
+## 1.0.0 (2026-03-25)
+
+基于上游 [sdercolin/utaformatix3](https://github.com/sdercolin/utaformatix3) `v3.25`（当前上游最新版），并合并了上游在 3.25 之后的已提交改动。
+
+### 本 fork 的改动
+
+- 更名为 **UtaFormatixPlus**，版本号重置为 `1.0.0`
+- 界面重设计：保留原版深色配色，新增浅色模式（默认深色，可切换并记住选择）
+- 新增上一步导航：顶部“上一步”按钮 + 步骤条可点击返回已完成步骤
+- 修复/优化导入页说明：支持格式说明不再写死过时列表，改为与实际支持格式一致
+- 清理界面细节样式（去除多余装饰，布局与对齐更一致）
+
+### 相对上游 3.25 新增/合并的功能与修复
+
+- 新增 VOCALOID 7 `.vprx` 导入/导出（含音素、设置保留等改进）
+- 移植 LibreSVIP 相关格式支持（新增/扩展 Ace/Acep/Aisp/Ass/Ccst/Ds/Dspx/Json/Lrc/Mtp/Nn/PsProject/Srt/Svg/Svip/Svip3/Tsmsln/Tssprj/TuneLab/Vfp/Vog/Vshp/Vspx/Vvproj/Vxf/Xvsq/Y77 等格式的导入导出能力）并补充图标、说明与测试
+- USTX 导出时将 SynthV 音素歌词导出为 phonetic hints
+- 输出格式选择改为响应式网格展示
+- 修复：SVP 连续拼接工程导入、SVP 颤音 ease 长度为 0 导致 NaN、VPR 音符早于 part 起点、CCS 首小节音符丢失、MusicXML 多 tie 读取、MusicXML 空 duration、MIDI format 0 首个 tempo/time signature 不在 tick 0 等问题
+- 更新并补全多语言文案
+
+---
+
+## Upstream (UtaFormatix3) Release Notes
 
 #### 3.25 (2026.11.5)
 - Add TuneLab file (.tlp) support (thanks @Krono159)

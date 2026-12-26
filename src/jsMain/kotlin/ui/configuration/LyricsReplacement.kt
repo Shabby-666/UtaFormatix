@@ -1,5 +1,6 @@
 package ui.configuration
 
+import core.model.LyricsReplacementState
 import core.process.lyrics.LyricsReplacementRequest
 import csstype.AlignSelf
 import csstype.Color
@@ -40,7 +41,6 @@ import react.ChildrenBuilder
 import react.ElementType
 import react.create
 import react.dom.html.ReactHTML.div
-import ui.LyricsReplacementState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

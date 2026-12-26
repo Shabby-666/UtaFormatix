@@ -2,3 +2,8 @@
 build
 .idea
 .kotlin
+
+# local API server (not published)
+api-server/
+core/src/main/kotlin/Api.kt
+

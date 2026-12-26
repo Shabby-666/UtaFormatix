@@ -1,5 +1,6 @@
 package ui.configuration
 
+import core.model.LyricsMappingState
 import core.process.lyrics.LyricsMappingRequest
 import csstype.AlignItems
 import csstype.Display
@@ -33,7 +34,6 @@ import mui.material.styles.TypographyVariant
 import react.ChildrenBuilder
 import react.create
 import react.dom.html.ReactHTML.div
-import ui.LyricsMappingState
 import ui.common.SubProps
 import ui.common.configurationSwitch
 import ui.common.subFC

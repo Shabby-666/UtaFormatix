@@ -1,20 +1,16 @@
 package ui.common
 
-import kotlinx.serialization.Serializable
 import react.ChildrenBuilder
 import react.FC
 import react.Props
 import react.StateSetter
 import react.useState
 
+typealias SubState = core.model.SubState
+
 external interface SubProps<T : SubState> : Props {
     var initialState: T
     var submitState: StateSetter<T>
-}
-
-@Serializable
-abstract class SubState {
-    open val isReady: Boolean = true
 }
 
 fun <P : SubProps<T>, T : SubState> subFC(

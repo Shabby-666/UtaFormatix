@@ -16,13 +16,13 @@ val CustomFooter =
             className = ClassName("uf-footer")
             div {
                 a {
-                    href = "https://github.com/sdercolin/utaformatix3?tab=License-1-ov-file#readme"
+                    href = "https://github.com/Shabby-666/UtaFormatix?tab=License-1-ov-file#readme"
                     target = AnchorTarget._blank
-                    +"UtaFormatix © 2020 sdercolin"
+                    +"UtaFormatixPlus © 2020 sdercolin"
                 }
                 separator()
                 a {
-                    href = "https://github.com/sdercolin/utaformatix3"
+                    href = "https://github.com/Shabby-666/UtaFormatix"
                     target = AnchorTarget._blank
                     +"GitHub"
                 }
